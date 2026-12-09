@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install just
+        uses: extractions/setup-just@v2
+
+      - name: Install gonako
+        run: |
+          VERSION=$(cat .gonako-version | tr -d '[:space:]')
+          URL="https://github.com/kujirahand/nadesiko3go/releases/download/${VERSION}/gonako_${VERSION#v}_linux_amd64.tar.gz"
+          curl -fsSL "$URL" -o gonako.tar.gz
+          tar -xzf gonako.tar.gz
+          sudo mv gonako /usr/local/bin/gonako
+          rm -f gonako.tar.gz
+          gonako --version
+
+      - name: Run CLI smoke check
+        run: ./bin/nnako version </dev/null
+
+      - name: Run tests
+        run: just test </dev/null

@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -eu
+
+# カレントディレクトリを変えずに src/main.nako3 の絶対パスで起動する
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+
+exec gonako --longtime-error "$ROOT_DIR/src/main.nako3" "$@"
