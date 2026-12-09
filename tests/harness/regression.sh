@@ -1,0 +1,63 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+printf '%s\n' '{"cases":[]}' > "$tmp/empty suite.json"
+printf '%s\n' '{}' > "$tmp/missing.json"
+printf '%s\n' '{"cases":[{"name":"未実装のケース","code":"1を表示","out":"誤った期待値"}]}' > "$tmp/case.json"
+expect_failure() {
+  if "$@" > "$tmp/output" 2>&1; then
+    cat "$tmp/output"
+    printf '失敗すべきコマンドが成功しました\n' >&2
+    exit 1
+  fi
+}
+just test "$tmp/empty suite.json" > "$tmp/output"
+expect_failure just test "$tmp/missing.json"
+grep -F 'cases がありません' "$tmp/output" > /dev/null
+expect_failure just test "$tmp/case.json"
+grep -F '未実装のケース (テスト実行は未実装)' "$tmp/output" > /dev/null
+expect_failure just test "$tmp/case.json" --filter 存在しない
+grep -F 'フィルタに一致するケースがありません' "$tmp/output" > /dev/null
+expect_failure just test --filter
+grep -F -- '--filter に名前を指定してください' "$tmp/output" > /dev/null
+# 不正なケースファイルは原因を示して失敗する。
+for value in null 0 '""' '{}'; do
+  printf '{"cases":%s}\n' "$value" > "$tmp/invalid.json"
+  expect_failure just test "$tmp/invalid.json"
+  grep -E 'cases (がありません|は配列でなければなりません)' "$tmp/output" > /dev/null
+done
+for value in '[]' '0' '"text"' 'null'; do
+  printf '%s\n' "$value" > "$tmp/invalid.json"
+  expect_failure just test "$tmp/invalid.json"
+  grep -F 'テストファイルのトップレベルは辞書でなければなりません' "$tmp/output" > /dev/null
+done
+expect_failure just test --filter ''
+grep -F -- '--filter に名前を指定してください' "$tmp/output" > /dev/null
+expect_failure just test --filter --filter
+grep -F -- '--filter に名前を指定してください' "$tmp/output" > /dev/null
+printf '%s\n' '{"cases":[{"name":"空白 を含む名前","code":"","out":""}]}' > "$tmp/filter.json"
+expect_failure just test "$tmp/filter.json" --filter '空白 を含む'
+grep -F '空白 を含む名前 (テスト実行は未実装)' "$tmp/output" > /dev/null
+mkdir "$tmp/bin"
+cat > "$tmp/bin/gonako" <<'SCRIPT'
+#!/bin/sh
+printf '%s\n' "$@" > "$NNAKO_TEST_ARGS"
+SCRIPT
+chmod +x "$tmp/bin/gonako"
+export NNAKO_TEST_ARGS="$tmp/args"
+PATH="$tmp/bin:$PATH"
+export PATH
+for subcommand in run tokens ast ir; do
+  rm -f "$NNAKO_TEST_ARGS"
+  just "$subcommand" '空白 を含む.nako3' > "$tmp/output" 2>&1
+  tail -n 2 "$tmp/args" > "$tmp/actual"
+  printf '%s\n' "$subcommand" '空白 を含む.nako3' > "$tmp/expected"
+  cmp "$tmp/expected" "$tmp/actual"
+done
+rm -f "$NNAKO_TEST_ARGS"
+just run '空白 を含む.nako3' '追加 引数' > "$tmp/output" 2>&1
+tail -n 3 "$tmp/args" > "$tmp/actual"
+printf '%s\n' run '空白 を含む.nako3' '追加 引数' > "$tmp/expected"
+cmp "$tmp/expected" "$tmp/actual"

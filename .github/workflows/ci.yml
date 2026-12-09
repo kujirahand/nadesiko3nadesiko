@@ -17,15 +17,18 @@ jobs:
       - name: Install gonako
         run: |
           VERSION=$(cat .gonako-version | tr -d '[:space:]')
-          URL="https://github.com/kujirahand/nadesiko3go/releases/download/${VERSION}/gonako_${VERSION#v}_linux_amd64.tar.gz"
-          curl -fsSL "$URL" -o gonako.tar.gz
-          tar -xzf gonako.tar.gz
-          sudo mv gonako /usr/local/bin/gonako
-          rm -f gonako.tar.gz
-          gonako --version
+          URL="https://github.com/kujirahand/nadesiko3go/releases/download/${VERSION}/gonako-${VERSION}-linux-amd64.zip"
+          INSTALL_DIR=$(mktemp -d)
+          trap 'rm -rf "$INSTALL_DIR"' EXIT
+          curl -fsSL "$URL" -o "$INSTALL_DIR/gonako.zip"
+          unzip -q "$INSTALL_DIR/gonako.zip" -d "$INSTALL_DIR"
+          sudo install -m 755 "$INSTALL_DIR/gonako" /usr/local/bin/gonako
 
       - name: Run CLI smoke check
         run: ./bin/nnako version </dev/null
 
       - name: Run tests
         run: just test </dev/null
+
+      - name: Check test runner and CLI arguments
+        run: sh tests/harness/regression.sh </dev/null

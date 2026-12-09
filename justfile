@@ -1,24 +1,26 @@
 # nadesiko3nadesiko タスク定義
 
+set positional-arguments
+
 # 全層または指定層のテストを実行
 test *args:
-    gonako --longtime-error tests/run.nako3 {{args}}
+    gonako --longtime-error tests/run.nako3 "$@"
 
 # なでしこプログラムを実行
 run file *args:
-    ./bin/nnako run {{file}} {{args}}
+    ./bin/nnako run "$@"
 
 # トークン列をJSONで表示
 tokens file:
-    ./bin/nnako tokens {{file}}
+    ./bin/nnako tokens "$@"
 
 # ASTをJSONで表示
 ast file:
-    ./bin/nnako ast {{file}}
+    ./bin/nnako ast "$@"
 
 # IRを表示
 ir file:
-    ./bin/nnako ir {{file}}
+    ./bin/nnako ir "$@"
 
 # バージョンを表示
 version:
