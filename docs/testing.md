@@ -1,0 +1,67 @@
+# テストの方針
+
+## 1. 層ごとのテスト
+
+| フォルダ | ケースの形 | 比べるもの |
+| --- | --- | --- |
+| `tests/lexer/*.json` | `{name, code, tokens}` | トークン列（`type`/`value`/`josi`/`line` だけ比較） |
+| `tests/parser/*.json` | `{name, code, ast}` | AST（正規化JSON） |
+| `tests/compiler/*.json` | `{name, code, ir}` | IR（命令列を1行1命令のテキストにして比較） |
+| `tests/run/*.json` | `{name, code, out}` または `{name, code, error: {kind, line}}` | 実行結果の出力・エラーの種類と行 |
+| `compat/cases/*.json` | gonakoの互換fixture | 実行結果（段階5から） |
+
+ケースファイルは gonako の `testdata/compat/cases/*.json` と同じ書式（`{group, description, cases: [...]}`）に揃えます。
+
+```json
+{
+  "group": "lexer_number",
+  "description": "数値リテラルのトークン化",
+  "cases": [
+    {"name": "整数と助詞", "code": "3を表示", "tokens": [
+      {"type": "number", "value": 3, "josi": "を", "line": 1},
+      {"type": "word", "value": "表示", "josi": "", "line": 1}
+    ]}
+  ]
+}
+```
+
+## 2. テストランナー
+
+`tests/run.nako3`（なでしこ製）。
+
+```text
+gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filter 名前]
+```
+
+- 処理系の各層の入口関数（`字句解析`・`構文解析`・`コンパイル`・`実行`）を `取り込む` で直接呼ぶ
+  （サブプロセスを起動しないので速い）
+- 実行テストでは `表示` の出力先を配列に差し替えて集め、`out` と比べる
+- 例外は `エラー監視` で受け止め、`error` の期待値と照合する
+- 結果は `OK 120 / NG 3` の形で出し、NGがあれば終了コード1（`終わる` に相当する命令を確認して使う）
+- 差分は「期待値」「結果」を整形JSONで並べて表示する
+
+## 3. 期待値の作り方
+
+- **実行結果（`tests/run`）の期待値は gonako で実際に動かして作る**。
+  `scripts/make-expected.sh` で `code` を gonako に流し、`out` を埋める
+- トークン・ASTの期待値は自前の形なので、最初は手で書き、レビューで確定させる。
+  一度通ったら回帰テストとして固定する
+- 本家TS版と gonako で結果が違うケースは、gonako の `docs/differences.md` を確認し、どちらに合わせたかをケースの `description` に書く
+
+## 4. 互換fixture
+
+- `scripts/sync-compat.sh` で `nadesiko3go/testdata/compat/{cases,expected}` を `compat/` へコピーし、
+  コピー元のコミットを `compat/SOURCE` に書く
+- `just compat` で通過率を出し、`docs/compat-status.md` に記録する（段階5から）
+- 対象は `01_literal`〜`09_error`。`10_async`・`11_regexp` は対象外から始める
+
+## 5. セルフホストのテスト（段階6）
+
+- `tests/selfhost/`: 小さなプログラムを「1段（gonako→nnako）」と「2段（gonako→nnako→nnako）」で実行し、
+  トークン・AST・実行結果が一致することを確かめる
+- 時間がかかるので `just test` には含めず `just selfhost` で別に回す。所要時間を毎回表示して記録する
+
+## 6. CI
+
+- GitHub Actions で gonako をインストール（nadesiko3go のリリースバイナリ）して `just test` を回す
+- 使う gonako のバージョンは `.gonako-version` に固定し、上げるときはPRで行う
