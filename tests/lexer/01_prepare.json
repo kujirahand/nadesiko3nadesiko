@@ -1,0 +1,72 @@
+{
+  "group": "01_prepare",
+  "description": "前処理（改行の統一・全角の半角化）",
+  "cases": [
+    {"name": "全角英数記号は半角になる", "code": "Ａ＝１２＋３×４÷２",
+     "tokens": [
+       {"type":"word","value":"A","josi":"","line":1},
+       {"type":"eq","value":"=","josi":"","line":1},
+       {"type":"number","value":12,"josi":"","line":1},
+       {"type":"+","value":"+","josi":"","line":1},
+       {"type":"number","value":3,"josi":"","line":1},
+       {"type":"*","value":"×","josi":"","line":1},
+       {"type":"number","value":4,"josi":"","line":1},
+       {"type":"÷","value":"÷","josi":"","line":1},
+       {"type":"number","value":2,"josi":"","line":1},
+       {"type":"eol","value":"---","josi":"","line":1},
+       {"type":"eof","value":"","josi":"","line":1}
+     ]},
+    {"name": "文字列の中は変換しない", "code": "「全角ＡＢＣ（）」と表示。『Ｘ』を表示",
+     "tokens": [
+       {"type":"string","value":"全角ＡＢＣ（）","josi":"と","line":1},
+       {"type":"word","value":"表示","josi":"","line":1},
+       {"type":"eol","value":"","josi":"","line":1},
+       {"type":"string","value":"Ｘ","josi":"を","line":1},
+       {"type":"word","value":"表示","josi":"","line":1},
+       {"type":"eol","value":"---","josi":"","line":1},
+       {"type":"eof","value":"","josi":"","line":1}
+     ]},
+    {"name": "読点と句点と括弧", "code": "A=【1、2】。B=3",
+     "tokens": [
+       {"type":"word","value":"A","josi":"","line":1},
+       {"type":"eq","value":"=","josi":"","line":1},
+       {"type":"[","value":"[","josi":"","line":1},
+       {"type":"number","value":1,"josi":"","line":1},
+       {"type":"comma","value":",","josi":"","line":1},
+       {"type":"number","value":2,"josi":"","line":1},
+       {"type":"]","value":"]","josi":"","line":1},
+       {"type":"eol","value":"","josi":"","line":1},
+       {"type":"word","value":"B","josi":"","line":1},
+       {"type":"eq","value":"=","josi":"","line":1},
+       {"type":"number","value":3,"josi":"","line":1},
+       {"type":"eol","value":"---","josi":"","line":1},
+       {"type":"eof","value":"","josi":"","line":1}
+     ]},
+    {"name": "CRLFの行番号", "code": "A=1\r\nB=「x\r\ny」\r\nC=2",
+     "tokens": [
+       {"type":"word","value":"A","josi":"","line":1},
+       {"type":"eq","value":"=","josi":"","line":1},
+       {"type":"number","value":1,"josi":"","line":1},
+       {"type":"eol","value":"","josi":"","line":1},
+       {"type":"word","value":"B","josi":"","line":2},
+       {"type":"eq","value":"=","josi":"","line":2},
+       {"type":"string","value":"x\ny","josi":"","line":2},
+       {"type":"eol","value":"","josi":"","line":3},
+       {"type":"word","value":"C","josi":"","line":4},
+       {"type":"eq","value":"=","josi":"","line":4},
+       {"type":"number","value":2,"josi":"","line":4},
+       {"type":"eol","value":"---","josi":"","line":4},
+       {"type":"eof","value":"","josi":"","line":4}
+     ]},
+    {"name": "コメントの中は変換しない", "code": "※ＡＢＣ\n／／ＤＥＦ\nA=1",
+     "tokens": [
+       {"type":"eol","value":"#ＡＢＣ","josi":"","line":1},
+       {"type":"eol","value":"//ＤＥＦ","josi":"","line":2},
+       {"type":"word","value":"A","josi":"","line":3},
+       {"type":"eq","value":"=","josi":"","line":3},
+       {"type":"number","value":1,"josi":"","line":3},
+       {"type":"eol","value":"---","josi":"","line":3},
+       {"type":"eof","value":"","josi":"","line":3}
+     ]}
+  ]
+}

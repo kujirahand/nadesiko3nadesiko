@@ -1,0 +1,17 @@
+{
+  "group": "08_deviation",
+  "description": "本家と意図的に変えている点（期待値は手書き）",
+  "cases": [
+    {"name": "負の数の後の助詞も「ならば」にする", "code": "もしN>=-1ならば",
+     "manual": true,
+     "tokens": [
+       {"type":"もし","value":"もし","josi":"","line":1},
+       {"type":"word","value":"N","josi":"","line":1},
+       {"type":"gteq","value":">=","josi":"","line":1},
+       {"type":"number","value":-1,"josi":"","line":1},
+       {"type":"ならば","value":"ならば","josi":"","line":1},
+       {"type":"eol","value":"---","josi":"","line":1},
+       {"type":"eof","value":"","josi":"","line":1}
+     ]}
+  ]
+}
