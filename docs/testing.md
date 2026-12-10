@@ -5,7 +5,7 @@
 | フォルダ | ケースの形 | 比べるもの |
 | --- | --- | --- |
 | `tests/lexer/*.json` | `{name, code, tokens, funcs?}` または `{name, code, error}` | トークン列（`type`/`value`/`josi`/`line` だけ比較）と、関数表の引数の助詞 |
-| `tests/parser/*.json` | `{name, code, ast}` | AST（正規化JSON） |
+| `tests/parser/*.json` | `{name, code, ast}` または `{name, code, error}` | AST（キーを並べ替えたJSON） |
 | `tests/compiler/*.json` | `{name, code, ir}` | IR（命令列を1行1命令のテキストにして比較） |
 | `tests/run/*.json` | `{name, code, out}` または `{name, code, error: {kind, line}}` | 実行結果の出力・エラーの種類と行 |
 | `compat/cases/*.json` | gonakoの互換fixture | 実行結果（段階5から） |
@@ -50,7 +50,8 @@ gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filt
   `node scripts/lexer-reference.mjs --write tests/lexer/XX.json`（`../nadesiko3/core/src` のビルド済み `.mjs` が必要）。
   本家と意図的に変えるケースは `"manual": true` を付けて手で書く。生成結果はレビューする
 - `just lexer-diff FILE.nako3` で、任意のソースのトークン列を本家と比べられる
-- ASTの期待値は自前の形なので、最初は手で書き、レビューで確定させる。一度通ったら回帰テストとして固定する
+- ASTは本家と同じ形なので、期待値は `node scripts/parser-reference.mjs --write tests/parser/XX.json` で作る。
+  エラーのケースは手で書く。`just parser-diff FILE.nako3` で任意のソースを本家と比べられる
 - 本家TS版と gonako で結果が違うケースは、gonako の `docs/differences.md` を確認し、どちらに合わせたかをケースの `description` に書く
 
 ## 4. 互換fixture

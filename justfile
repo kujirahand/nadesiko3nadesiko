@@ -18,6 +18,10 @@ tokens file:
 lexer-diff *files:
     node scripts/lexer-reference.mjs --diff "$@"
 
+# 本家TS版とASTを比べる（開発用）
+parser-diff *files:
+    node scripts/parser-reference.mjs --diff "$@"
+
 # ASTをJSONで表示
 ast file:
     ./bin/nnako ast "$@"
