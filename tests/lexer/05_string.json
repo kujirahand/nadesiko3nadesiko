@@ -1,0 +1,91 @@
+{
+  "group": "05_string",
+  "description": "文字列と展開",
+  "cases": [
+    {"name": "展開なし", "code": "「abc」と『{x}』と'y'を表示",
+     "tokens": [
+       {"type":"string","value":"abc","josi":"と","line":1},
+       {"type":"string","value":"{x}","josi":"と","line":1},
+       {"type":"string","value":"y","josi":"を","line":1},
+       {"type":"word","value":"表示","josi":"","line":1},
+       {"type":"eol","value":"---","josi":"","line":1},
+       {"type":"eof","value":"","josi":"","line":1}
+     ]},
+    {"name": "展開あり", "code": "「A={A+1}です」を表示",
+     "tokens": [
+       {"type":"(","value":"(","josi":"","line":1},
+       {"type":"string","value":"A=","josi":"","line":1},
+       {"type":"&","value":"&","josi":"","line":1},
+       {"type":"(","value":"(","josi":"","line":1},
+       {"type":"word","value":"A","josi":"","line":1},
+       {"type":"+","value":"+","josi":"","line":1},
+       {"type":"number","value":1,"josi":"","line":1},
+       {"type":")","value":")","josi":"","line":1},
+       {"type":"&","value":"&","josi":"","line":1},
+       {"type":"string","value":"です","josi":"","line":1},
+       {"type":")","value":")","josi":"を","line":1},
+       {"type":"word","value":"表示","josi":"","line":1},
+       {"type":"eol","value":"---","josi":"","line":1},
+       {"type":"eof","value":"","josi":"","line":1}
+     ]},
+    {"name": "全角の波括弧", "code": "“x｛B｝y”と表示",
+     "tokens": [
+       {"type":"(","value":"(","josi":"","line":1},
+       {"type":"string","value":"x","josi":"","line":1},
+       {"type":"&","value":"&","josi":"","line":1},
+       {"type":"(","value":"(","josi":"","line":1},
+       {"type":"word","value":"B","josi":"","line":1},
+       {"type":")","value":")","josi":"","line":1},
+       {"type":"&","value":"&","josi":"","line":1},
+       {"type":"string","value":"y","josi":"","line":1},
+       {"type":")","value":")","josi":"と","line":1},
+       {"type":"word","value":"表示","josi":"","line":1},
+       {"type":"eol","value":"---","josi":"","line":1},
+       {"type":"eof","value":"","josi":"","line":1}
+     ]},
+    {"name": "絵文字の文字列", "code": "🌴x{1}🌴と🌿{y}🌿を表示",
+     "tokens": [
+       {"type":"(","value":"(","josi":"","line":1},
+       {"type":"string","value":"x","josi":"","line":1},
+       {"type":"&","value":"&","josi":"","line":1},
+       {"type":"(","value":"(","josi":"","line":1},
+       {"type":"number","value":1,"josi":"","line":1},
+       {"type":")","value":")","josi":"","line":1},
+       {"type":"&","value":"&","josi":"","line":1},
+       {"type":"string","value":"","josi":"","line":1},
+       {"type":")","value":")","josi":"と","line":1},
+       {"type":"string","value":"{y}","josi":"を","line":1},
+       {"type":"word","value":"表示","josi":"","line":1},
+       {"type":"eol","value":"---","josi":"","line":1},
+       {"type":"eof","value":"","josi":"","line":1}
+     ]},
+    {"name": "複数行の文字列", "code": "「改\n行」を表示\nA=1",
+     "tokens": [
+       {"type":"string","value":"改\n行","josi":"を","line":1},
+       {"type":"word","value":"表示","josi":"","line":2},
+       {"type":"eol","value":"","josi":"","line":2},
+       {"type":"word","value":"A","josi":"","line":3},
+       {"type":"eq","value":"=","josi":"","line":3},
+       {"type":"number","value":1,"josi":"","line":3},
+       {"type":"eol","value":"---","josi":"","line":3},
+       {"type":"eof","value":"","josi":"","line":3}
+     ]},
+    {"name": "展開の中の全角", "code": "「{Ａ＋１}」を表示",
+     "tokens": [
+       {"type":"(","value":"(","josi":"","line":1},
+       {"type":"string","value":"","josi":"","line":1},
+       {"type":"&","value":"&","josi":"","line":1},
+       {"type":"(","value":"(","josi":"","line":1},
+       {"type":"word","value":"A","josi":"","line":1},
+       {"type":"+","value":"+","josi":"","line":1},
+       {"type":"number","value":1,"josi":"","line":1},
+       {"type":")","value":")","josi":"","line":1},
+       {"type":"&","value":"&","josi":"","line":1},
+       {"type":"string","value":"","josi":"","line":1},
+       {"type":")","value":")","josi":"を","line":1},
+       {"type":"word","value":"表示","josi":"","line":1},
+       {"type":"eol","value":"---","josi":"","line":1},
+       {"type":"eof","value":"","josi":"","line":1}
+     ]}
+  ]
+}

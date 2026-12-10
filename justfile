@@ -14,6 +14,10 @@ run file *args:
 tokens file:
     ./bin/nnako tokens "$@"
 
+# 本家TS版とトークン列を比べる（開発用。node と ../nadesiko3 が必要）
+lexer-diff *files:
+    node scripts/lexer-reference.mjs --diff "$@"
+
 # ASTをJSONで表示
 ast file:
     ./bin/nnako ast "$@"

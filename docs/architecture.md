@@ -46,11 +46,14 @@ nadesiko3nadesiko/
 │   ├── lexer/
 │   │   ├── prepare.nako3    前処理（全角→半角、文字列リテラル内は保つ）
 │   │   ├── josi.nako3       助詞の一覧と、語末から助詞を切り出す処理
+│   │   ├── base.nako3       字句解析の状態を扱う小物
 │   │   ├── rules.nako3      トークン規則（数値・文字列・演算子・単語）
-│   │   ├── lexer.nako3      本体。文字配列 → トークン配列
+│   │   ├── scan.nako3       文字配列 → トークン配列
+│   │   ├── lexer.nako3      入口。各段を順に呼ぶ
 │   │   ├── strexpand.nako3  文字列展開「{式}」の分解
 │   │   ├── indent.nako3     インデント構文の変換（段階5）
-│   │   └── funcscan.nako3   ● 関数定義の事前走査 → 関数表
+│   │   ├── funcscan.nako3   ● 関数定義の事前走査 → 関数表
+│   │   └── replace.nako3    走査後の単語の置き換え（関数名・負の数・助詞）
 │   ├── parser/
 │   │   ├── ast.nako3        ASTノードを作る関数群（ノードの形はここに集約）
 │   │   ├── base.nako3       トークンの読み進め・先読み・期待するトークンの検査
@@ -85,7 +88,8 @@ nadesiko3nadesiko/
 │   └── expected/            同上
 ├── examples/                動作確認用のサンプル（hello.nako3, fib.nako3 …）
 ├── scripts/
-│   └── sync-compat.sh       compat/ の同期
+│   ├── sync-compat.sh       compat/ の同期（段階5）
+│   └── lexer-reference.mjs  本家の字句解析器でトークンの期待値を作る・比べる
 └── docs/                    設計ドキュメント（本フォルダ）
 ```
 

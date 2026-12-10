@@ -1,0 +1,16 @@
+{
+  "group": "07_error",
+  "description": "字句解析のエラー",
+  "cases": [
+    {"name": "閉じていない文字列", "code": "A=1\nB=「abc",
+     "error": {"kind":"文法エラー","line":2}},
+    {"name": "文字列の入れ子", "code": "「「」",
+     "error": {"kind":"文法エラー","line":1}},
+    {"name": "突然の閉じ括弧", "code": "」",
+     "error": {"kind":"文法エラー","line":1}},
+    {"name": "展開の括弧が閉じていない", "code": "\n「{A」",
+     "error": {"kind":"文法エラー","line":2}},
+    {"name": "インデント構文は未対応", "code": "!インデント構文\nA=1",
+     "error": {"kind":"文法エラー","line":1}}
+  ]
+}
