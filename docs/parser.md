@@ -49,58 +49,76 @@ AとBを足す
 二項演算子の優先度は本家 `nako_parser_const.mts` の `opPriority` に合わせる。`1 または 0 かつ 0` のような混在式を回帰例とし、結合順序は本家の解析結果で確認する。
 `=` が代入か比較かは文脈で決める（文頭の `単語 =` は代入、`もし` の条件内は比較）。
 
-## 3. 文
+## 3. 文とASTの種類
 
-| 構文 | ASTの `type` |
-| --- | --- |
-| `A=式` / `Aは式` | `let` |
-| `A[i]=式` | `let_array` |
-| `定数 A=式` | `def_local_var`（`isConst`） |
-| `もし 条件 ならば … 違えば … ここまで` | `if` |
-| `N回 … ここまで` | `repeat_times` |
-| `AからBまで繰り返す` | `for` |
-| `条件の間 …` | `while` |
-| `配列を反復 …` | `foreach` |
-| `条件分岐 …` | `switch` |
-| `抜ける` / `続ける` | `break` / `continue` |
-| `式で戻る` / `戻る` | `return` |
-| `●(引数)関数名 … ここまで` | `def_func` |
-| `関数(引数) … ここまで` | `func_obj` |
-| `エラー監視 … エラーならば … ここまで` | `try` |
-| 関数呼び出し | `func` |
+種類名と子の並びは本家 `nako_ast.mts` / `nako_parser3.mts` に合わせています。
 
-`type` の名前は本家 `nako_ast.mts` の `NodeType` に揃えます（上表は予定。実装時に本家を確認して修正）。
+| 構文 | ASTの `type` | 子・キー |
+| --- | --- | --- |
+| 文の列 | `block` | `blocks` |
+| 改行 | `eol` | |
+| `A=式` / `Aは式` | `let` | `name`、`blocks=[値]` |
+| `A[i]=式` | `let_array` | `name`、`blocks=[値, 添字…]` |
+| `定数 A=式` / `Aとは変数` | `def_local_var` | `name`、`vartype`、`blocks=[値]` |
+| `変数[A,B]=式` / `A,B=式` | `def_local_varlist` | `names`、`vartype`、`blocks=[値]` |
+| `増やす` / `減らす` | `inc` | `name`、`blocks=[増減量]`、`isDec` |
+| `もし … 違えば …` | `if` | `blocks=[条件, 真, 偽]` |
+| `N回` | `repeat_times` | `blocks=[回数, 本体]` |
+| `AからBまで繰り返す` | `for` | `blocks=[始, 終, 増分, 本体]`、`word`、`flagUp`、`flagDown`、`loopDirection` |
+| `条件の間` | `while` | `blocks=[条件, 本体]` |
+| `後判定` | `atohantei` | `blocks=[条件, 本体]` |
+| `配列を反復` | `foreach` | `blocks=[対象, 本体]`、`word` |
+| `条件分岐` | `switch` | `blocks=[式, 既定, 条件1, 本体1, …]`、`case_count` |
+| `抜ける` / `続ける` / `戻る` | `break` / `continue` / `return` | `return` は `blocks=[値]` |
+| `エラー監視` | `try_except` | `blocks=[本体, 失敗時]` |
+| `●(引数)関数名` / 無名関数 | `def_func` / `func_obj` | `name`、`varnames`、`argJosi`、`funcPointers`、`blocks=[本体]` |
+| 関数呼び出し | `func` | `name`、`blocks=[引数…]` |
+| 関数の参照 / 戻り値の呼び出し | `func_pointer` / `call_value` | |
+| 連文 | `renbun` | `blocks=[左, 右]` |
+| 演算 / 否定 | `op` / `not` | `operator`、`blocks` |
+| `A[0]` / `[1,2][0]` | `ref_array` / `ref_array_value` | `name`、`index` |
+| 配列・辞書 | `json_array` / `json_obj` | `blocks`（辞書は キー,値 の順） |
+| 数値・文字列・変数 | `number` / `bigint` / `string` / `word` | `value` |
+| 省略した子 | `nop` | |
+
+### 未対応（文法エラーにする）
+
+`取り込む`（段階4）、「もし」式（`if_expr`）、プロパティ `$`、`??`、`●テスト:`。
+`実行速度優先`・`パフォーマンスモニタ適用`・DNCLも扱いません。
 
 ## 4. ASTの形
 
-すべてのノードは辞書で、`type` と `line` を必ず持ちます。
+すべてのノードは辞書で、`type`・`josi`・`line` を持ちます。
 
 ```json
-{"type": "number", "value": 3, "line": 1}
-{"type": "string", "value": "abc", "line": 1}
-{"type": "word", "value": "A", "line": 1}
-{"type": "op", "operator": "+", "left": {...}, "right": {...}, "line": 1}
-{"type": "func", "name": "表示", "args": [{...}], "josi": "", "line": 1}
-{"type": "let", "name": "A", "value": {...}, "line": 1}
-{"type": "if", "cond": {...}, "then": {"type": "block", "body": [...]}, "else": {"type": "nop", "line": 1}, "line": 1}
-{"type": "def_func", "name": "足す", "params": [{"name": "A", "josi": ["と"]}, ...], "body": {...}, "line": 1}
+{"type": "func", "name": "表示", "josi": "", "line": 1,
+ "blocks": [{"type": "string", "value": "abc", "josi": "を", "line": 1}]}
 ```
 
-- ノードを作るのは `parser/ast.nako3` の関数だけ（`ノード作成` / `二項ノード作成` …）。
-  形を変えるときはここだけ直せばよいようにする
-- キー名は英語（JSONで他実装と比べやすく、なでしこのソースでも `N["type"]` と書ける）
-- **`null` を使わない。** gonakoでは `空` は空文字列（`""`）で、`null`/`未定義` を入れた辞書を
-  `JSONエンコード` するとそのキーが消える（→ [gonako-notes.md](gonako-notes.md)）。
-  省略できる子ノード（`else` など）は空ノード `{"type": "nop", "line": N}` を入れる
+- ノードを作るのは `parser/ast.nako3` の関数だけ
+- **`null` を使わない。** 省略できる子ノードは `{"type": "nop"}` を入れる
+- パーサー内部では、空の辞書 `{}` を「読めなかった」の意味で使う（ASTには入れない）
+- 変数名にモジュール名（`main__`）は付けない。スコープの解決は段階3のコンパイラで行う
+
+## 4.1 命令の助詞表
+
+組み込み命令の名前と助詞は `src/builtins/josi.nako3` にあり、
+`node scripts/gen-builtin-josi.mjs` が `gonako doc "*"` から生成します（命令名は送り仮名を省いた形）。
+可変長引数の命令は本家の `isVariableJosi` に合わせて生成スクリプトに列挙しています。
+字句解析では組み込み命令は `word` のままで、構文解析の入口で `func` に置き換えます。
 
 ## 5. テスト
 
-`tests/parser/*.json` に `{name, code, ast}` を置き、`nnako ast` の結果と比較します。
-ASTは長くなるので、比較は**正規化したJSON文字列**どうしで行い、差分が出たら両方を整形して表示します
-（→ [testing.md](testing.md)）。
+`tests/parser/*.json` に `{name, code, ast}` または `{name, code, error}` を置きます。
+比較はキーを並べ替えたJSON文字列どうしで行います（→ [testing.md](testing.md)）。
 
-## 6. 未決事項
+## 6. 本家との比較と実測
 
-- ASTを本家の `Ast` 型と完全に同じ形にするか（交換形式にしたい）。まず自前の形で動かし、
-  段階7で変換器を作るか、形を寄せるかを決める
-- `連文`（〜して〜して）の扱いを、どこまで本家に合わせるか
+ASTは本家と同じ形にすると決めました。`just parser-diff FILE.nako3` で本家の構文解析器と比べられます
+（本家にも同じ助詞表を与えます）。
+実測（2026-12-10、gonako v3.8.13、darwin/arm64）: 処理系の全ソースを連結した約4000行の `nnako ast` が0.61秒。
+
+## 7. 未決事項
+
+- 「もし」式・プロパティ `$` をいつ足すか（段階5の互換fixtureを見て決める）
+- `取り込む` 先の関数を関数表に足す方法（段階4）

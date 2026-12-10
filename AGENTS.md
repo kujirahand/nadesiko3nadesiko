@@ -52,6 +52,7 @@ just test lexer        # 層を絞る
 just run examples/hello.nako3
 just tokens FILE       # トークン列を表示
 just lexer-diff FILE   # 本家TS版とトークン列を比較
+just parser-diff FILE  # 本家TS版とASTを比較
 just ast FILE          # ASTを表示
 just ir FILE           # IRを表示
 just compat            # 互換fixtureの通過率
@@ -73,7 +74,7 @@ gonakoを直接呼ぶときは**必ず `gonako --longtime-error`** を使う（�
 - 配列・辞書のリテラルと添字、`それ`
 - ユーザー関数 `●(AとBを)関数名`、`戻る`、再帰、`関数名(A, B)` の形の呼び出し
 - 定数 `改行`・`タブ`、命令 `ASC`・`CHR`・`文字列分解`・`配列追加`・`配列削除`・`配列只結合`・`配列結合`・
-  `要素数`・`文字数`・`辞書キー存在`・`辞書キー列挙`・`実数変換`・`トリム`・`JSONエンコード`・`JSONデコード`・`エラー監視`・`エラー発生`
+  `配列ポップ`・`配列挿入`・`配列ソート`・`変数型確認`・`要素数`・`文字数`・`辞書キー存在`・`辞書キー列挙`・`実数変換`・`トリム`・`JSONエンコード`・`JSONデコード`・`エラー監視`・`エラー発生`
 - 文字列展開 `「{A}」`
 - 組み込み命令は `src/builtins/` に登録済みのものだけ
 

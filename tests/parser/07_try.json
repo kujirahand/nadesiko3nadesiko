@@ -1,0 +1,7 @@
+{
+  "group": "07_try",
+  "description": "エラー監視",
+  "cases": [
+    {"name":"エラー監視","code":"エラー監視\n「x」のエラー発生\nエラーならば\nエラーメッセージを表示\nここまで","ast":{"type":"block","josi":"","line":1,"blocks":[{"type":"try_except","josi":"","line":1,"blocks":[{"type":"block","josi":"","line":1,"blocks":[{"type":"eol","josi":"","line":1},{"type":"func","josi":"","line":2,"blocks":[{"type":"string","josi":"の","line":2,"value":"x"}],"name":"エラー発生"},{"type":"eol","josi":"","line":2}]},{"type":"block","josi":"","line":3,"blocks":[{"type":"eol","josi":"","line":3},{"type":"func","josi":"","line":4,"blocks":[{"type":"word","josi":"を","line":4,"value":"エラーメッセージ"}],"name":"表示"},{"type":"eol","josi":"","line":4}]}]},{"type":"eol","josi":"","line":5}]}}
+  ]
+}
