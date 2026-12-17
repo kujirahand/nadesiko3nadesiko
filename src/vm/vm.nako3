@@ -24,7 +24,7 @@
 　　ここまで
 　ここまで
 　V = {"ir": IR, "stack": [], "frames": [], "globals": [], "specials": ["", "", "", "", ""],
-　　"tries": [], "builtins": 組込群, "table": 表, "capture": オプション["capture"], "out": [], "running": 1}
+　　"tries": [], "builtins": 組込群, "capture": オプション["capture"], "out": [], "running": 1}
 　IR["globals"]を反復
 　　V["globals"]に""を配列追加
 　ここまで
@@ -90,7 +90,7 @@
 　　　　戻る
 　　　ここまで
 　　　もし(値["__kind"] == "builtin")ならば
-　　　　R = 組込実行(V, V["table"][値["name"]], 引数)
+　　　　R = 組込実行(V, V["builtins"][値["index"]], 引数)
 　　　　V["stack"]にRを配列追加
 　　　　戻る
 　　　ここまで
@@ -209,9 +209,8 @@
 　　値 = 配列ポップ(スタック)
 　　値呼出(V, 値, 引数)
 　違えばもし(名 == "closure")ならば
-　　IR = V["ir"]
 　　もし(B == 1)ならば
-　　　組込値 = {"__kind": "builtin", "name": IR["builtins"][A]}
+　　　組込値 = {"__kind": "builtin", "index": A}
 　　　スタックに組込値を配列追加
 　　違えば
 　　　スタックに(クロージャ作成(V, A))を配列追加
@@ -247,7 +246,11 @@
 　　位置 = 枠["pc"] - 1
 　　命令 = 枠["code"][位置]
 　　IR = V["ir"]
-　　エラー投げる("実行時エラー", S, IR["file"], 命令[3])
+　　ファイル = IR["file"]
+　　もし((命令の要素数) > 4)ならば
+　　　ファイル = 命令[4]
+　　ここまで
+　　エラー投げる("実行時エラー", S, ファイル, 命令[3])
 　ここまで
 　監視 = 配列ポップ(V["tries"])
 　深さ = 監視["depth"]

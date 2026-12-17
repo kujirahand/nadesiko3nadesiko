@@ -9,6 +9,33 @@
       "out": "42\n101\n"
     },
     {
+      "name": "先頭のドットだけが異なるパスは一度だけ取り込む",
+      "code": "!「./tests/run/lib/location.nako3」を取り込む\n!「tests/run/lib/location.nako3」を取り込む",
+      "out": "取り込み\n"
+    },
+    {
+      "name": "取り込んだ関数の実行時エラーは定義元を示す",
+      "file": "tests/run/main.nako3",
+      "code": "!「lib/location.nako3」を取り込む\n取込先失敗()",
+      "error": {
+        "kind": "実行時エラー",
+        "line": 3,
+        "file": "tests/run/lib/location.nako3",
+        "message": "失敗"
+      }
+    },
+    {
+      "name": "取り込み後の入口の実行時エラーは入口を示す",
+      "file": "tests/run/main.nako3",
+      "code": "!「lib/location.nako3」を取り込む\n「入口の失敗」のエラー発生",
+      "error": {
+        "kind": "実行時エラー",
+        "line": 2,
+        "file": "tests/run/main.nako3",
+        "message": "入口の失敗"
+      }
+    },
+    {
       "name": "ないファイル",
       "code": "!「nothing.nako3」を取り込む",
       "error": {

@@ -7,7 +7,7 @@
 | `tests/lexer/*.json` | `{name, code, tokens, funcs?}` または `{name, code, error}` | トークン列（`type`/`value`/`josi`/`line` だけ比較）と、関数表の引数の助詞 |
 | `tests/parser/*.json` | `{name, code, ast}` または `{name, code, error}` | AST（キーを並べ替えたJSON） |
 | `tests/compiler/*.json` | `{name, code, ir}` | IR（命令列を1行1命令のテキストにして比較） |
-| `tests/run/*.json` | `{name, code, out}` または `{name, code, error: {kind, line}}` | 実行結果の出力・エラーの種類と行 |
+| `tests/run/*.json` | `{name, code, out}` または `{name, code, error: {kind, line, file?, message?}}` | 実行結果の出力、またはエラーの種類と行。指定があればファイル名とメッセージも比較する |
 | `compat/cases/*.json` | gonakoの互換fixture | 実行結果（段階5から） |
 
 ケースファイルは gonako の `testdata/compat/cases/*.json` と同じ書式（`{group, description, cases: [...]}`）に揃えます。
