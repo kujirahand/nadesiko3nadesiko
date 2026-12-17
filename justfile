@@ -2,6 +2,11 @@
 
 set positional-arguments
 
+# 単一の実行ファイル dist/nnako を作る（実行に gonako は不要）
+build:
+    mkdir -p dist
+    gonako build src/main.nako3 --out dist/nnako
+
 # 全層または指定層のテストを実行
 test *args:
     gonako --longtime-error tests/run.nako3 "$@"
