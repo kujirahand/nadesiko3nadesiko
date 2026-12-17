@@ -1,0 +1,93 @@
+{
+  "group": "01_expr",
+  "description": "リテラル・演算子・短絡評価・システム定数のコンパイル",
+  "cases": [
+    {
+      "name": "挨拶の表示",
+      "code": "「こんにちは」を表示",
+      "ir": [
+        "fn #0 main (params=0, locals=0):",
+        "  0: const 0 (\"こんにちは\") [L1]",
+        "  1: builtin 0 1 (表示) [L1]",
+        "  2: pop [L1]",
+        "  3: end [L1]"
+      ]
+    },
+    {
+      "name": "四則演算と定数再利用",
+      "code": "A = 1 + 2 * 3 - 1",
+      "ir": [
+        "fn #0 main (params=0, locals=0):",
+        "  0: const 0 (1) [L1]",
+        "  1: const 1 (2) [L1]",
+        "  2: const 2 (3) [L1]",
+        "  3: binop 2 (*) [L1]",
+        "  4: binop 0 (+) [L1]",
+        "  5: const 0 (1) [L1]",
+        "  6: binop 1 (-) [L1]",
+        "  7: store_global 0 (A) [L1]",
+        "  8: end [L1]"
+      ]
+    },
+    {
+      "name": "単項演算と否定",
+      "code": "A = 3\nB = -A\nC = !A",
+      "ir": [
+        "fn #0 main (params=0, locals=0):",
+        "  0: const 0 (3) [L1]",
+        "  1: store_global 0 (A) [L1]",
+        "  2: load_global 0 (A) [L2]",
+        "  3: unop 0 (-) [L2]",
+        "  4: store_global 1 (B) [L2]",
+        "  5: load_global 0 (A) [L3]",
+        "  6: unop 1 (not) [L3]",
+        "  7: store_global 2 (C) [L3]",
+        "  8: end [L3]"
+      ]
+    },
+    {
+      "name": "短絡論理演算",
+      "code": "A = X または Y かつ Z",
+      "ir": [
+        "fn #0 main (params=0, locals=0):",
+        "  0: load_global 1 (X) [L1]",
+        "  1: dup [L1]",
+        "  2: jump_true 5 [L1]",
+        "  3: pop [L1]",
+        "  4: load_global 2 (Y) [L1]",
+        "  5: dup [L1]",
+        "  6: jump_false 9 [L1]",
+        "  7: pop [L1]",
+        "  8: load_global 3 (Z) [L1]",
+        "  9: store_global 0 (A) [L1]",
+        "  10: end [L1]"
+      ]
+    },
+    {
+      "name": "システム定数",
+      "code": "A = 真\nB = 偽\nC = 空",
+      "ir": [
+        "fn #0 main (params=0, locals=0):",
+        "  0: const 0 (true) [L1]",
+        "  1: store_global 0 (A) [L1]",
+        "  2: const 1 (false) [L2]",
+        "  3: store_global 1 (B) [L2]",
+        "  4: const 2 (\"\") [L3]",
+        "  5: store_global 2 (C) [L3]",
+        "  6: end [L3]"
+      ]
+    },
+    {
+      "name": "多倍長整数リテラルと文字列の区別",
+      "code": "N = 99n\nS = \"99n\"",
+      "ir": [
+        "fn #0 main (params=0, locals=0):",
+        "  0: const 0 ({\"__kind\":\"bigint\",\"value\":\"99n\"}) [L1]",
+        "  1: store_global 0 (N) [L1]",
+        "  2: const 1 (\"99n\") [L2]",
+        "  3: store_global 1 (S) [L2]",
+        "  4: end [L2]"
+      ]
+    }
+  ]
+}

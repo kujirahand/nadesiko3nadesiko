@@ -1,0 +1,33 @@
+# コンパイラの入口: ソース文字列 / AST → IR
+
+!「../parser/parser.nako3」を取り込む
+!「emit.nako3」を取り込む
+!「scope.nako3」を取り込む
+!「expr.nako3」を取り込む
+!「loop.nako3」を取り込む
+!「stmt.nako3」を取り込む
+
+# ASTをコンパイルしてIR辞書を返す
+●(ASTをファイルで)ASTコンパイル
+　C = コンパイラ作成(ファイル)
+　トップレベル走査(C, AST)
+　文生成(C, AST)
+　主枠 = C["frames"][0]
+　もし(((末尾命令名(主枠)) != "end") または (主枠["maxJump"] >= (現位置(主枠))))ならば
+　　終行 = 最終行取得(AST, 1)
+　　命令出力(主枠, "end", 0, 0, 終行)
+　ここまで
+　{"version": 1, "file": ファイル, "consts": C["consts"], "globals": C["globals"],
+　　"funcs": C["funcs"], "builtins": C["builtins"], "main": 0}で戻る
+ここまで
+
+# ソース文字列を構文解析・コンパイルしてIR辞書を返す
+●(ソースをファイルで)コンパイル
+　AST = 構文解析(ソース, ファイル)
+　ASTコンパイル(AST, ファイル)で戻る
+ここまで
+
+# IR辞書を人間が読める1行1命令のテキストに整形して返す
+●(IRを)IR整形
+　IR本文整形(IR)で戻る
+ここまで
