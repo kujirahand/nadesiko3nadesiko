@@ -51,7 +51,7 @@ nadesiko3nadesiko/
 │   │   ├── scan.nako3       文字配列 → トークン配列
 │   │   ├── lexer.nako3      入口。各段を順に呼ぶ
 │   │   ├── strexpand.nako3  文字列展開「{式}」の分解
-│   │   ├── indent.nako3     インデント構文の変換（段階5）
+│   │   ├── indent.nako3     インデント構文の変換
 │   │   ├── funcscan.nako3   ● 関数定義の事前走査 → 関数表
 │   │   └── replace.nako3    走査後の単語の置き換え（関数名・負の数・助詞）
 │   ├── parser/
@@ -76,12 +76,15 @@ nadesiko3nadesiko/
 │   │   ├── value.nako3      実行時の値の扱い（真偽判定・文字列化・比較）
 │   │   ├── ops.nako3        演算子の実装
 │   │   ├── frame.nako3      呼び出しフレーム
+│   │   ├── higher.nako3     関数の値を受け取る命令（配列マップなど）
 │   │   └── vm.nako3         入口。IRの実行ループ
 │   └── builtins/
 │       ├── josi.nako3       命令の助詞の表（生成物。構文解析で使う）
 │       ├── table.nako3      組み込み命令表（名前→助詞・本体）の組み立て
 │       ├── system.nako3     表示・型変換など
-│       ├── string.nako3     文字数・置換…
+│       ├── string.nako3     文字数・置換・連結…
+│       ├── text.nako3       文字列の加工・検索
+│       ├── math.nako3       計算・判定・型変換
 │       ├── array.nako3      配列と辞書（配列追加・要素数・辞書キー列挙…）
 ├── tests/
 │   ├── run.nako3            テストランナー（→ testing.md）

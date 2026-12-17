@@ -1,0 +1,7 @@
+repository=nadesiko3go
+commit=c2d883372489ea0e5f8545e93b90cec0a179c6c9
+fixture_path=testdata/compat
+--- 上流の同期元 ---
+repository=nadesiko3
+commit=7253ed22e01a0aa93a78416296ad0273d0d8974a
+fixture_path=core/test/fixtures/compat

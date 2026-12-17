@@ -34,9 +34,9 @@ ir *args:
 version:
     ./bin/nnako version
 
-# 互換fixtureの通過率を計測（段階5で実装）
-compat:
-    @echo "compat は段階5で実装予定です"
+# 互換fixtureの通過率を計測（-v で不一致を表示、グループ名の一部で絞り込み）
+compat *args:
+    gonako --longtime-error tests/compat.nako3 "$@"
 
 # セルフホストのテストを実行（段階6で実装）
 selfhost:
