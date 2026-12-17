@@ -61,6 +61,7 @@
 　　引数辞書[対象] = 1
 　ここまで
 　枠 = {"id": 番号, "ir": 関数IR, "parent": 親番号,
+　　"file": C["file"], "entryFile": C["entryFile"],
 　　"paramSet": 引数辞書, "localMap": 局所辞書, "localConsts": {}, "pendingLocalConsts": {},
 　　"captureMap": {}, "tempSeq": 0, "controls": [], "maxJump": -1}
 　C["frames"]に枠を配列追加
@@ -69,7 +70,7 @@
 
 # コンパイラの状態辞書を初期化する（0番の関数は常に main）
 ●(ファイルで)コンパイラ作成
-　C = {"file": ファイル,
+　C = {"file": ファイル, "entryFile": ファイル,
 　　"consts": [], "constMap": {},
 　　"globals": [], "globalMap": {}, "topGlobals": {}, "globalConsts": {}, "topConstDefs": {},
 　　"builtins": [], "builtinMap": {}, "builtinSet": 組込助詞表作成(),
@@ -114,11 +115,14 @@
 　(F["ir"]["code"]の要素数)で戻る
 ここまで
 
-# 命令 [命令名, A, B, 行] を現在の関数に書き出し、その命令位置を返す
+# 命令 [命令名, A, B, 行] を書き出す。取り込み先の命令にはファイル名を添える
 ●(Fに命令名とAとBと行で)命令出力
 　命令列 = F["ir"]["code"]
 　位置 = 命令列の要素数
 　項目 = [命令名, A, B, 行]
+　もし(F["file"] != F["entryFile"])ならば
+　　項目に(F["file"])を配列追加
+　ここまで
 　命令列に項目を配列追加
 　位置で戻る
 ここまで
@@ -159,6 +163,10 @@
 　行 = 命令[3]
 　先頭 = 「  {PC}: {命令名}」
 　末尾 = 「 [L{行}]」
+　もし((命令の要素数) > 4)ならば
+　　出典 = 命令[4]
+　　末尾 = 「 [{出典}:L{行}]」
+　ここまで
 　もし(命令名 == "const")ならば
 　　文字 = JSONエンコード(IR["consts"][A])
 　　「{先頭} {A} ({文字}){末尾}」で戻る

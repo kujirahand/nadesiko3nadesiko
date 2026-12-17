@@ -5,7 +5,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 printf '%s\n' '{"cases":[]}' > "$tmp/empty suite.json"
 printf '%s\n' '{}' > "$tmp/missing.json"
-printf '%s\n' '{"cases":[{"name":"未実装のケース","code":"1を表示","out":"誤った期待値"}]}' > "$tmp/case.json"
+printf '%s\n' '{"cases":[{"name":"誤った期待値のケース","code":"1を表示","out":"誤った期待値"}]}' > "$tmp/case.json"
 expect_failure() {
   if "$@" > "$tmp/output" 2>&1; then
     cat "$tmp/output"
@@ -17,7 +17,7 @@ just test "$tmp/empty suite.json" > "$tmp/output"
 expect_failure just test "$tmp/missing.json"
 grep -F 'cases がありません' "$tmp/output" > /dev/null
 expect_failure just test "$tmp/case.json"
-grep -F '未実装のケース (テスト実行は未実装)' "$tmp/output" > /dev/null
+grep -F 'NG [run] 誤った期待値のケース' "$tmp/output" > /dev/null
 expect_failure just test "$tmp/case.json" --filter 存在しない
 grep -F 'フィルタに一致するケースがありません' "$tmp/output" > /dev/null
 expect_failure just test --filter
@@ -37,9 +37,9 @@ expect_failure just test --filter ''
 grep -F -- '--filter に名前を指定してください' "$tmp/output" > /dev/null
 expect_failure just test --filter --filter
 grep -F -- '--filter に名前を指定してください' "$tmp/output" > /dev/null
-printf '%s\n' '{"cases":[{"name":"空白 を含む名前","code":"","out":""}]}' > "$tmp/filter.json"
+printf '%s\n' '{"cases":[{"name":"空白 を含む名前","code":"1を表示","out":"誤り"}]}' > "$tmp/filter.json"
 expect_failure just test "$tmp/filter.json" --filter '空白 を含む'
-grep -F '空白 を含む名前 (テスト実行は未実装)' "$tmp/output" > /dev/null
+grep -F 'NG [run] 空白 を含む名前' "$tmp/output" > /dev/null
 expect_failure ./bin/nnako ir --jsno examples/hello.nako3
 grep -F '不明なオプションです: --jsno' "$tmp/output" > /dev/null
 expect_failure ./bin/nnako ir examples/hello.nako3 examples/hello.nako3

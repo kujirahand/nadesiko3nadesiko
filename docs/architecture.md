@@ -63,7 +63,8 @@ nadesiko3nadesiko/
 │   │   ├── stmt.nako3       文（もし・関数定義・戻る・エラー監視…）
 │   │   ├── loop.nako3       繰り返しと条件分岐
 │   │   ├── let.nako3        代入・宣言・増減
-│   │   └── parser.nako3     入口。トークン配列 → AST
+│   │   ├── import.nako3     取り込み文の展開（取り込み先を先に並べる）
+│   │   └── parser.nako3     入口。ソース → AST
 │   ├── compiler/
 │   │   ├── scope.nako3      変数のスコープ解決（大域・ローカル・捕獲）
 │   │   ├── emit.nako3       命令の書き出し・ジャンプ先の後埋め・IR整形
@@ -80,9 +81,8 @@ nadesiko3nadesiko/
 │       ├── josi.nako3       命令の助詞の表（生成物。構文解析で使う）
 │       ├── table.nako3      組み込み命令表（名前→助詞・本体）の組み立て
 │       ├── system.nako3     表示・型変換など
-│       ├── string.nako3     文字数・抜き出す・置換…
-│       ├── array.nako3      配列追加・要素数・並び替え…
-│       └── dict.nako3       キー列挙・辞書キー存在…
+│       ├── string.nako3     文字数・置換…
+│       ├── array.nako3      配列と辞書（配列追加・要素数・辞書キー列挙…）
 ├── tests/
 │   ├── run.nako3            テストランナー（→ testing.md）
 │   ├── lexer/*.json         { name, code, tokens } のケース集
@@ -96,6 +96,7 @@ nadesiko3nadesiko/
 ├── examples/                動作確認用のサンプル（hello.nako3, fib.nako3 …）
 ├── scripts/
 │   ├── sync-compat.sh       compat/ の同期（段階5）
+│   ├── make-expected.mjs    実行テストの期待値を gonako で作る
 │   ├── lexer-reference.mjs  本家の字句解析器でトークンの期待値を作る・比べる
 │   ├── parser-reference.mjs 本家の構文解析器でASTの期待値を作る・比べる
 │   └── gen-builtin-josi.mjs 命令の助詞表を生成する
