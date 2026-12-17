@@ -12,10 +12,23 @@ just selfhost all                                              # 全ソースで
 
 「1段」は gonako → nnako → 対象、「2段」は gonako → nnako → nnako → 対象です。
 
+## 状況: 一部達成
+
+[plan.md](plan.md) の段階6の完了条件のうち、次が未達です。
+
+- **3段の出力一致**: nnako を3つ重ねた実行が、gonako の命令数の上限に達する
+
+残作業（どちらかで上限内に収める）:
+
+1. VM の命令あたりの処理を軽くする（どこが重いかを測ってから直す）
+2. gonako に命令数の上限を指定する方法を足す（nadesiko3go 側の変更）
+
+解消したら `tests/selfhost/run.sh` に3段の比較を足し、この節と README を更新します。
+
 ## できること
 
 - 取り込みを含む処理系全体の自己解析（`ast`・`ir`）
-- 2段での `tokens`・`ast`・`ir`・`run`。出力と終了コードが1段と一致することを `tests/selfhost/run.sh` で固定し、CIで回す
+- 2段での `tokens`・`ast`・`ir`・`run`。1段と2段がともに期待する終了コードになり、出力が一致することを `tests/selfhost/run.sh` で固定し、CIで回す
 
 ## 制限: gonako の命令数の上限
 
@@ -39,5 +52,5 @@ VM の命令あたりの処理を軽くするか、gonako に上限の指定が�
 | 2段の `tokens examples/hello.nako3` | 1.20秒 |
 | `nnako ast src/main.nako3`（自己解析） | 1.15秒 |
 | 2段の `ast src/lexer/scan.nako3`（504行） | 4.44秒 |
-| `just selfhost`（55件） | 107秒 |
-| `just selfhost all`（157件） | 357秒 |
+| `just selfhost`（58件） | 101秒 |
+| `just selfhost all`（157件） | 352秒 |

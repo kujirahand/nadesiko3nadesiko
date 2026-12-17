@@ -66,7 +66,11 @@ gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filt
 ## 5. セルフホストのテスト（段階6）
 
 - `sh tests/selfhost/run.sh`（`just selfhost`）が、同じ引数を1段（gonako→nnako）と2段（gonako→nnako→nnako）で実行し、
-  `tokens`・`ast`・`ir`・`run` の出力と終了コードが一致することを確かめる。小さなプログラムは `tests/selfhost/cases/` に置く
+  両方が期待する終了コードになり、`tokens`・`ast`・`ir`・`run` の出力が一致することを確かめる。
+  両方が同じエラーで失敗しても成功にしない
+- 小さなプログラムは `tests/selfhost/cases/`、`run` の期待出力は `tests/selfhost/expected/` に置く（正常終了のものは gonako の出力と照合して作った）。
+  ケースを足すときに終了コードが0でなければ、`run.sh` の `case` に書く
+- この判定自体は `tests/harness/regression.sh` で、壊れた nnako に差し替えて失敗することを確かめる
 - `just selfhost all` は処理系の全ソースも比べる
 - 時間がかかるので `just test` には含めない。制限と実測は [selfhost.md](selfhost.md)
 
