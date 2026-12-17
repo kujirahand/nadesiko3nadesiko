@@ -56,7 +56,7 @@ just parser-diff FILE  # 本家TS版とASTを比較
 just ast FILE          # ASTを表示
 just ir FILE           # IRを表示
 just compat            # 互換fixtureの通過率
-just selfhost          # セルフホストのテスト（遅い）
+just selfhost          # セルフホストのテスト（遅い。all で全ソース）
 ```
 
 gonakoを直接呼ぶときは**必ず `gonako --longtime-error`** を使う（命令数の上限で対話待ちになるため）。
@@ -75,7 +75,7 @@ gonakoを直接呼ぶときは**必ず `gonako --longtime-error`** を使う（�
 - `!「相対パス」を取り込む`
 - ユーザー関数 `●(AとBを)関数名`、`戻る`、再帰、`関数名(A, B)` の形の呼び出し
 - 定数 `改行`・`タブ`、命令 `ASC`・`CHR`・`文字列分解`・`配列追加`・`配列削除`・`配列只結合`・`配列結合`・
-  `配列ポップ`・`配列挿入`・`配列ソート`・`変数型確認`・`要素数`・`文字数`・`辞書キー存在`・`辞書キー列挙`・`実数変換`・`トリム`・`JSONエンコード`・`JSONデコード`・`エラー監視`・`エラー発生`
+  `配列ポップ`・`配列挿入`・`配列ソート`・`変数型確認`・`要素数`・`文字数`・`辞書キー存在`・`辞書キー列挙`・`実数変換`・`トリム`・`JSONエンコード`・`JSONデコード`・`エラー監視`・`エラー発生`・`開く`・`存在`・`標準入力全取得`・`強制終了`・`コマンドライン`
 - 文字列展開 `「{A}」`
 - 組み込み命令は `src/builtins/` に登録済みのものだけ
 
@@ -128,4 +128,5 @@ gonakoを直接呼ぶときは**必ず `gonako --longtime-error`** を使う（�
 | [`docs/parser.md`](docs/parser.md) | 構文解析とAST |
 | [`docs/ir-vm.md`](docs/ir-vm.md) | IR・VM・組み込み命令の委譲 |
 | [`docs/testing.md`](docs/testing.md) | テスト |
+| [`docs/selfhost.md`](docs/selfhost.md) | セルフホストの状況と制限 |
 | [`docs/gonako-notes.md`](docs/gonako-notes.md) | gonakoで書くときの注意 |

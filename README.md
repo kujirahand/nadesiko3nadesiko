@@ -48,7 +48,7 @@ just tokens FILE               # トークン列をJSONで表示
 just ast FILE                  # ASTをJSONで表示
 just ir FILE                   # IRを表示
 just compat                    # 互換fixtureの通過率を計測
-just selfhost                  # セルフホストのテストを実行
+just selfhost                  # セルフホストのテストを実行（1段と2段の一致を確認）
 ```
 
 ### CLI（`bin/nnako`）
@@ -90,7 +90,7 @@ nadesiko3nadesiko/
 4. **段階3: コンパイラ（AST → IR）**（実装済み） — スコープ解決、制御構文のジャンプ展開、スタックマシン向け IR
 5. **段階4: VM と組み込み命令**（実装済み） — 値スタック・呼び出しフレーム、gonako への組み込み命令委譲
 6. **段階5: 互換 fixture で測る**（実装済み。[通過状況](docs/compat-status.md)） — gonako の互換 fixture 同期、通過率の計測と改善、L5 機能の追加
-7. **段階6: セルフホスト** — 自己解析 → 2段実行 → 完全な自己実行と出力一致の検証
+7. **段階6: セルフホスト**（実装済み。[できることと制限](docs/selfhost.md)） — 自己解析 → 2段実行 → 完全な自己実行と出力一致の検証
 8. **段階7（任意）: 交換形式と応用** — AST JSON 仕様の固定、IR 直列化、教材向けデバッグ表示
 
 詳細は [docs/plan.md](docs/plan.md) を参照してください。
@@ -104,6 +104,7 @@ nadesiko3nadesiko/
 | [docs/lexer.md](docs/lexer.md) | 字句解析の設計（前処理・トークン・助詞・文字列展開） |
 | [docs/parser.md](docs/parser.md) | 構文解析と AST の設計（演算子優先順位・助詞による引数解決） |
 | [docs/ir-vm.md](docs/ir-vm.md) | IR（命令列）と VM の設計、組み込み命令の委譲 |
+| [docs/selfhost.md](docs/selfhost.md) | セルフホストでできること・制限・実測 |
 | [docs/testing.md](docs/testing.md) | テストの方針・テストランナー・互換 fixture の使い方 |
 | [docs/gonako-notes.md](docs/gonako-notes.md) | 親言語 gonako で書くときの注意点（速度・文法の落とし穴） |
 
