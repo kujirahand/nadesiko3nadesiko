@@ -40,6 +40,10 @@ grep -F -- '--filter に名前を指定してください' "$tmp/output" > /dev/
 printf '%s\n' '{"cases":[{"name":"空白 を含む名前","code":"","out":""}]}' > "$tmp/filter.json"
 expect_failure just test "$tmp/filter.json" --filter '空白 を含む'
 grep -F '空白 を含む名前 (テスト実行は未実装)' "$tmp/output" > /dev/null
+expect_failure ./bin/nnako ir --jsno examples/hello.nako3
+grep -F '不明なオプションです: --jsno' "$tmp/output" > /dev/null
+expect_failure ./bin/nnako ir examples/hello.nako3 examples/hello.nako3
+grep -F 'ファイルは1つだけ指定してください' "$tmp/output" > /dev/null
 mkdir "$tmp/bin"
 cat > "$tmp/bin/gonako" <<'SCRIPT'
 #!/bin/sh

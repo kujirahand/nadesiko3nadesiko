@@ -56,9 +56,13 @@
 　関数IR = {"name": 名前, "params": 引数一覧, "locals": 局所一覧,
 　　"nlocals": (局所一覧の要素数), "captures": [], "code": []}
 　C["funcs"]に関数IRを配列追加
+　引数辞書 = {}
+　引数一覧を反復
+　　引数辞書[対象] = 1
+　ここまで
 　枠 = {"id": 番号, "ir": 関数IR, "parent": 親番号,
-　　"localMap": 局所辞書, "localConsts": {}, "captureMap": {},
-　　"tempSeq": 0, "controls": []}
+　　"paramSet": 引数辞書, "localMap": 局所辞書, "localConsts": {}, "pendingLocalConsts": {},
+　　"captureMap": {}, "tempSeq": 0, "controls": [], "maxJump": -1}
 　C["frames"]に枠を配列追加
 　枠で戻る
 ここまで
@@ -67,7 +71,7 @@
 ●(ファイルで)コンパイラ作成
 　C = {"file": ファイル,
 　　"consts": [], "constMap": {},
-　　"globals": [], "globalMap": {}, "globalConsts": {}, "topConstDefs": {},
+　　"globals": [], "globalMap": {}, "topGlobals": {}, "globalConsts": {}, "topConstDefs": {},
 　　"builtins": [], "builtinMap": {}, "builtinSet": 組込助詞表作成(),
 　　"userFuncs": {}, "funcs": [], "frames": [], "cur": 0,
 　　"binops": 二項演算表作成(), "unops": 単項演算表作成(),
@@ -122,12 +126,18 @@
 # 指定位置のジャンプ命令の飛び先（オペランドA）を後埋めする
 ●(Fの位置へ飛先を)飛先設定
 　F["ir"]["code"][位置][1] = 飛先
+　もし(飛先 > F["maxJump"])ならば
+　　F["maxJump"] = 飛先
+　ここまで
 ここまで
 
 # 複数のジャンプ命令の飛び先をまとめて後埋めする
 ●(Fの位置一覧へ飛先を)飛先群設定
 　位置一覧を反復
 　　F["ir"]["code"][対象][1] = 飛先
+　ここまで
+　もし(((位置一覧の要素数) > 0) かつ (飛先 > F["maxJump"]))ならば
+　　F["maxJump"] = 飛先
 　ここまで
 ここまで
 
@@ -170,7 +180,7 @@
 　違えばもし(命令名 == "unop")ならば
 　　演算名 = 表群["unops"][A]
 　　「{先頭} {A} ({演算名}){末尾}」で戻る
-　違えばもし((命令名 == "array") または (命令名 == "dict") または (命令名 == "call_value"))ならば
+　違えばもし((命令名 == "array") または (命令名 == "dict") または (命令名 == "call_value") または (命令名 == "store_index"))ならば
 　　「{先頭} {B}{末尾}」で戻る
 　違えばもし((命令名 == "jump") または (命令名 == "jump_false") または (命令名 == "jump_true") または (命令名 == "try_begin"))ならば
 　　「{先頭} {A}{末尾}」で戻る
@@ -215,6 +225,19 @@
 　　引数数 = (関数IR["params"]の要素数)
 　　局所数 = 関数IR["nlocals"]
 　　出力行に「fn #{FI} {表示名} (params={引数数}, locals={局所数}):」を配列追加
+　　捕獲一覧 = 関数IR["captures"]
+　　もし((捕獲一覧の要素数) > 0)ならば
+　　　捕獲説明 = []
+　　　捕獲一覧を反復
+　　　　捕名 = 対象["name"]
+　　　　捕局 = 対象["fromLocal"]
+　　　　捕添 = 対象["index"]
+　　　　捕定 = 対象["isConst"]
+　　　　捕獲説明に「{捕名}(fromLocal={捕局},index={捕添},const={捕定})」を配列追加
+　　　ここまで
+　　　捕獲行 = 捕獲説明を「, 」で配列結合
+　　　出力行に「  captures: {捕獲行}」を配列追加
+　　ここまで
 　　命令列 = 関数IR["code"]
 　　PC = 0
 　　(PC < (命令列の要素数))の間

@@ -76,6 +76,18 @@
         "  5: store_global 2 (C) [L3]",
         "  6: end [L3]"
       ]
+    },
+    {
+      "name": "多倍長整数リテラルと文字列の区別",
+      "code": "N = 99n\nS = \"99n\"",
+      "ir": [
+        "fn #0 main (params=0, locals=0):",
+        "  0: const 0 ({\"__kind\":\"bigint\",\"value\":\"99n\"}) [L1]",
+        "  1: store_global 0 (N) [L1]",
+        "  2: const 1 (\"99n\") [L2]",
+        "  3: store_global 1 (S) [L2]",
+        "  4: end [L2]"
+      ]
     }
   ]
 }
