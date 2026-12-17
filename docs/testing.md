@@ -65,11 +65,16 @@ gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filt
 
 ## 5. セルフホストのテスト（段階6）
 
-- `tests/selfhost/`: 小さなプログラムを「1段（gonako→nnako）」と「2段（gonako→nnako→nnako）」で実行し、
-  トークン・AST・実行結果が一致することを確かめる
-- 時間がかかるので `just test` には含めず `just selfhost` で別に回す。所要時間を毎回表示して記録する
+- `sh tests/selfhost/run.sh`（`just selfhost`）が、同じ引数を1段（gonako→nnako）と2段（gonako→nnako→nnako）で実行し、
+  両方が期待する終了コードになり、`tokens`・`ast`・`ir`・`run` の出力が一致することを確かめる。
+  両方が同じエラーで失敗しても成功にしない
+- 小さなプログラムは `tests/selfhost/cases/`、`run` の期待出力は `tests/selfhost/expected/` に置く（正常終了のものは gonako の出力と照合して作った）。
+  ケースを足すときに終了コードが0でなければ、`run.sh` の `case` に書く
+- この判定自体は `tests/harness/regression.sh` で、壊れた nnako に差し替えて失敗することを確かめる
+- `just selfhost all` は処理系の全ソースも比べる
+- 時間がかかるので `just test` には含めない。制限と実測は [selfhost.md](selfhost.md)
 
 ## 6. CI
 
-- GitHub Actions で gonako をインストール（nadesiko3go のリリースバイナリ）して `just test` を回す
+- GitHub Actions で gonako をインストール（nadesiko3go のリリースバイナリ）して `just test`・`just compat`・`just selfhost` を回す
 - 使う gonako のバージョンは `.gonako-version` に固定し、上げるときはPRで行う

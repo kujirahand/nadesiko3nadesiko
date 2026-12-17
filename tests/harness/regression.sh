@@ -65,3 +65,19 @@ just run '空白 を含む.nako3' '追加 引数' > "$tmp/output" 2>&1
 tail -n 3 "$tmp/args" > "$tmp/actual"
 printf '%s\n' run '空白 を含む.nako3' '追加 引数' > "$tmp/expected"
 cmp "$tmp/expected" "$tmp/actual"
+# セルフホストのテストは、1段と2段が同じ失敗をしても正常ケースを成功にしない
+cat > "$tmp/bin/broken-nnako" <<'SCRIPT'
+#!/bin/sh
+printf '%s\n' '[文法エラー]同じエラー'
+exit 1
+SCRIPT
+# 終了コード0でも、出力が期待値と違えば失敗にする
+cat > "$tmp/bin/silent-nnako" <<'SCRIPT'
+#!/bin/sh
+exit 0
+SCRIPT
+chmod +x "$tmp/bin/broken-nnako" "$tmp/bin/silent-nnako"
+expect_failure env NNAKO="$tmp/bin/broken-nnako" sh tests/selfhost/run.sh
+grep -F 'NG nnako run examples/hello.nako3: 終了コード 期待=0 1段=1 2段=1' "$tmp/output" > /dev/null
+expect_failure env NNAKO="$tmp/bin/silent-nnako" sh tests/selfhost/run.sh
+grep -F 'NG nnako run examples/hello.nako3: 出力が期待値と違います' "$tmp/output" > /dev/null

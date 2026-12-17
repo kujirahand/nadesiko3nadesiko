@@ -38,6 +38,6 @@ version:
 compat *args:
     gonako --longtime-error tests/compat.nako3 "$@"
 
-# セルフホストのテストを実行（段階6で実装）
-selfhost:
-    @echo "selfhost は段階6で実装予定です"
+# セルフホストのテストを実行（all を付けると全ソースを比べる）
+selfhost *args:
+    sh tests/selfhost/run.sh "$@"
