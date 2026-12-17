@@ -27,7 +27,7 @@ ast file:
     ./bin/nnako ast "$@"
 
 # IRを表示
-ir file:
+ir *args:
     ./bin/nnako ir "$@"
 
 # バージョンを表示

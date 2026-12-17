@@ -66,7 +66,10 @@ nadesiko3nadesiko/
 │   │   └── parser.nako3     入口。トークン配列 → AST
 │   ├── compiler/
 │   │   ├── scope.nako3      変数のスコープ解決（大域・ローカル・捕獲）
-│   │   ├── emit.nako3       命令の書き出しとジャンプ先の後埋め
+│   │   ├── emit.nako3       命令の書き出し・ジャンプ先の後埋め・IR整形
+│   │   ├── expr.nako3       式のコード生成（演算・短絡論理・添字・呼び出し）
+│   │   ├── loop.nako3       繰り返し構文と脱出のコード生成
+│   │   ├── stmt.nako3       文・条件分岐・代入・関数定義・エラー監視のコード生成
 │   │   └── compiler.nako3   入口。AST → IR
 │   ├── vm/
 │   │   ├── value.nako3      実行時の値の扱い（真偽判定・文字列化・比較）
