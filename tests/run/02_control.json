@@ -89,6 +89,16 @@
       "name": "範囲命令の結果で繰り返す",
       "code": "1から3の範囲まで繰り返す\n　それを表示\nここまで",
       "out": "1\n2\n3\n"
+    },
+    {
+      "name": "インデント幅はタブ4・全角空白2で数える",
+      "code": "!インデント構文\n2回\n\t「a」を表示\n    「b」を表示\n　　「c」を表示\n  　「d」を表示\n「end」を表示",
+      "out": "a\nb\nc\nd\na\nb\nc\nd\nend\n"
+    },
+    {
+      "name": "タブと全角空白が混ざる入れ子",
+      "code": "!インデント構文\n2回\n\t3回\n　　　「in」を表示\n    「out」を表示",
+      "out": "in\nin\nin\nout\nin\nin\nin\nout\n"
     }
   ]
 }
