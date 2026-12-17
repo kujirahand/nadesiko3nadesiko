@@ -45,7 +45,8 @@ gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filt
 ## 3. 期待値の作り方
 
 - **実行結果（`tests/run`）の期待値は gonako で実際に動かして作る**。
-  `scripts/make-expected.sh` で `code` を gonako に流し、`out` を埋める
+  `node scripts/make-expected.mjs tests/run/XX.json` で `code` を gonako に流し、`out` を埋める（gonakoで再現できないケースは `"manual": true`）。
+  取り込みを使うケースは `"file"` に仮のファイルパスを書く。`{name, smoke_lexer}` は、字句解析器の実ソースを nnako 上で動かした結果と直接呼んだ結果を比べる
 - トークンの期待値は本家TS版の字句解析器で作る: `code` だけ書いて
   `node scripts/lexer-reference.mjs --write tests/lexer/XX.json`（`../nadesiko3/core/src` のビルド済み `.mjs` が必要）。
   本家と意図的に変えるケースは `"manual": true` を付けて手で書く。生成結果はレビューする

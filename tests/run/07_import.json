@@ -1,0 +1,20 @@
+{
+  "group": "run_import",
+  "description": "取り込み",
+  "cases": [
+    {
+      "name": "相対パスの取り込み（入れ子・循環）",
+      "file": "tests/run/main.nako3",
+      "code": "!「lib/util.nako3」を取り込む\n!「lib/deep.nako3」を取り込む\n(21を二倍)を表示\n1に基準加算して表示",
+      "out": "42\n101\n"
+    },
+    {
+      "name": "ないファイル",
+      "code": "!「nothing.nako3」を取り込む",
+      "error": {
+        "kind": "文法エラー",
+        "line": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "group": "run_smoke",
+  "description": "字句解析器の実ソースを nnako で動かし、1段目（gonako直接）のトークンと比べる",
+  "cases": [
+    {
+      "name": "字句解析: 文と助詞",
+      "smoke_lexer": "A=1+2\n「結果は{A}です」を表示\n"
+    },
+    {
+      "name": "字句解析: 関数定義と負の数",
+      "smoke_lexer": "●(AとBを)足す\n　(A+B)で戻る\nここまで\n-3と0x1Fを足して表示 # コメント\n"
+    }
+  ]
+}
