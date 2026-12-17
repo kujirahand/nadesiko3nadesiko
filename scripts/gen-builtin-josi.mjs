@@ -10,7 +10,8 @@ const doc = JSON.parse(execFileSync('gonako', ['doc', '*'], { encoding: 'utf8', 
 const version = execFileSync('gonako', ['-v'], { encoding: 'utf8' }).split('\n')[0].trim()
 
 // 最後の引数を何個でも受け取れる命令（本家の isVariableJosi）
-const variadic = new Set(['合計', '連続加算', 'MAX', '最大値', 'MIN', '最小値', '連続表示', '連続無改行表示'])
+const variadic = new Set(['合計', '連続加算', 'MAX', '最大値', 'MIN', '最小値', '連続表示', '連続無改行表示',
+  '連結', '文字列連結'])
 
 // 字句解析と同じ規則で送り仮名を省く
 const trimOkurigana = (s) => {

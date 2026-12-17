@@ -57,9 +57,10 @@ gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filt
 
 ## 4. 互換fixture
 
-- `scripts/sync-compat.sh` で `nadesiko3go/testdata/compat/{cases,expected}` を `compat/` へコピーし、
+- `sh scripts/sync-compat.sh` で `nadesiko3go/testdata/compat/{cases,expected}` を `compat/` へコピーし、
   コピー元のコミットを `compat/SOURCE` に書く
 - `just compat` で通過率を出し、`docs/compat-status.md` に記録する（段階5から）
+- ランナーは `tests/compat.nako3`。1件でも不一致があれば終了コード1になり、CIでも回す
 - 対象は `01_literal`〜`09_error`。`10_async`・`11_regexp` は対象外から始める
 
 ## 5. セルフホストのテスト（段階6）

@@ -10,7 +10,7 @@
      "error": {"kind":"文法エラー","line":1}},
     {"name": "展開の括弧が閉じていない", "code": "\n「{A」",
      "error": {"kind":"文法エラー","line":2}},
-    {"name": "インデント構文は未対応", "code": "!インデント構文\nA=1",
+    {"name": "DNCLは未対応", "code": "!DNCL\nA=1",
      "error": {"kind":"文法エラー","line":1}}
   ]
 }
