@@ -81,3 +81,6 @@ expect_failure env NNAKO="$tmp/bin/broken-nnako" sh tests/selfhost/run.sh
 grep -F 'NG nnako run examples/hello.nako3: 終了コード 期待=0 1段=1 2段=1' "$tmp/output" > /dev/null
 expect_failure env NNAKO="$tmp/bin/silent-nnako" sh tests/selfhost/run.sh
 grep -F 'NG nnako run examples/hello.nako3: 出力が期待値と違います' "$tmp/output" > /dev/null
+# 3段の一致テストも、全段が同じ失敗をしたら失敗にする
+expect_failure env NNAKO="$tmp/bin/broken-nnako" sh tests/selfhost/stage3.sh
+grep -F 'NG nnako run examples/hello.nako3: 終了コード 期待=0 1段=1 2段=1 3段=1' "$tmp/output" > /dev/null

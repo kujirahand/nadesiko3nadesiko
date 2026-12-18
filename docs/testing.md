@@ -60,7 +60,7 @@ gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filt
 - `sh scripts/sync-compat.sh` で `nadesiko3go/testdata/compat/{cases,expected}` を `compat/` へコピーし、
   コピー元のコミットを `compat/SOURCE` に書く
 - `just compat` で通過率を出し、`docs/compat-status.md` に記録する（段階5から）
-- ランナーは `tests/compat.nako3`。1件でも不一致があれば終了コード1になり、CIでも回す
+- ランナーは `tests/compat.nako3`。1件でも不一致があれば終了コード1になる（CIでは回さないので手元で実行する）
 - 対象は `01_literal`〜`09_error`。`10_async`・`11_regexp` は対象外から始める
 
 ## 5. セルフホストのテスト（段階6）
@@ -71,10 +71,12 @@ gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filt
 - 小さなプログラムは `tests/selfhost/cases/`、`run` の期待出力は `tests/selfhost/expected/` に置く（正常終了のものは gonako の出力と照合して作った）。
   ケースを足すときに終了コードが0でなければ、`run.sh` の `case` に書く
 - この判定自体は `tests/harness/regression.sh` で、壊れた nnako に差し替えて失敗することを確かめる
+- 3段の一致は `tests/selfhost/stage3.sh`（`just selfhost-native`）が `examples/hello.nako3` で確かめる。
+  命令数の上限を避けるため、`just build-native` の実行ファイルを使う
 - `just selfhost all` は処理系の全ソースも比べる
 - 時間がかかるので `just test` には含めない。制限と実測は [selfhost.md](selfhost.md)
 
 ## 6. CI
 
-- GitHub Actions で gonako をインストール（nadesiko3go のリリースバイナリ）して `just test`・`just compat`・`just selfhost` を回す
+- GitHub Actions で gonako をインストール（nadesiko3go のリリースバイナリ）して 3段の一致テスト（`just selfhost-native`）だけを回す。`just test`・`just compat`・`just selfhost`・`sh tests/harness/regression.sh` は手元で実行する
 - 使う gonako のバージョンは `.gonako-version` に固定し、上げるときはPRで行う

@@ -1,2 +1,4 @@
 # just build の出力
 dist/
+# CIで取得する依存ソース
+.deps/
