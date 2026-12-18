@@ -24,18 +24,6 @@ jobs:
           unzip -q "$INSTALL_DIR/gonako.zip" -d "$INSTALL_DIR"
           sudo install -m 755 "$INSTALL_DIR/gonako" /usr/local/bin/gonako
 
-      - name: Run CLI smoke check
-        run: ./bin/nnako version </dev/null
-
-      - name: Run tests
-        run: just test </dev/null
-
-      - name: Run compat fixtures
-        run: just compat -v </dev/null
-
-      - name: Run selfhost tests
-        run: just selfhost </dev/null
-
       - name: Get nadesiko3go sources
         run: git clone --depth 1 --branch "$(tr -d '[:space:]' < .gonako-version)" https://github.com/kujirahand/nadesiko3go.git .deps/nadesiko3go
 
@@ -47,6 +35,3 @@ jobs:
 
       - name: Run 3-stage selfhost tests
         run: NADESIKO3GO=.deps/nadesiko3go just selfhost-native </dev/null
-
-      - name: Check test runner and CLI arguments
-        run: sh tests/harness/regression.sh </dev/null

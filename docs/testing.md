@@ -60,7 +60,7 @@ gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filt
 - `sh scripts/sync-compat.sh` で `nadesiko3go/testdata/compat/{cases,expected}` を `compat/` へコピーし、
   コピー元のコミットを `compat/SOURCE` に書く
 - `just compat` で通過率を出し、`docs/compat-status.md` に記録する（段階5から）
-- ランナーは `tests/compat.nako3`。1件でも不一致があれば終了コード1になり、CIでも回す
+- ランナーは `tests/compat.nako3`。1件でも不一致があれば終了コード1になる（CIでは回さないので手元で実行する）
 - 対象は `01_literal`〜`09_error`。`10_async`・`11_regexp` は対象外から始める
 
 ## 5. セルフホストのテスト（段階6）
@@ -78,5 +78,5 @@ gonako --longtime-error tests/run.nako3 [層] [ケースファイル…] [--filt
 
 ## 6. CI
 
-- GitHub Actions で gonako をインストール（nadesiko3go のリリースバイナリ）して `just test`・`just compat`・`just selfhost`・`just selfhost-native` を回す
+- GitHub Actions で gonako をインストール（nadesiko3go のリリースバイナリ）して 3段の一致テスト（`just selfhost-native`）だけを回す。`just test`・`just compat`・`just selfhost`・`sh tests/harness/regression.sh` は手元で実行する
 - 使う gonako のバージョンは `.gonako-version` に固定し、上げるときはPRで行う

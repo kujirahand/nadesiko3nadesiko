@@ -29,7 +29,7 @@ Go と、`.gonako-version` のタグを持つ `nadesiko3go` のリポジトリ�
 ## できること
 
 - 取り込みを含む処理系全体の自己解析（`ast`・`ir`）
-- 2段での `tokens`・`ast`・`ir`・`run`。1段と2段がともに期待する終了コードになり、出力が一致することを `tests/selfhost/run.sh` で固定し、CIで回す
+- 2段での `tokens`・`ast`・`ir`・`run`。1段と2段がともに期待する終了コードになり、出力が一致することを `tests/selfhost/run.sh` で固定する（手元で実行する）
 
 ## 制限: gonako の命令数の上限
 
