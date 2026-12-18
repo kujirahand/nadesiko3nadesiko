@@ -57,6 +57,8 @@ just parser-diff FILE  # 本家TS版とASTを比較
 just ast FILE          # ASTを表示
 just ir FILE           # IRを表示
 just compat            # 互換fixtureの通過率
+just build-native      # Goに変換してビルドする（go と ../nadesiko3go が必要）
+just selfhost-native   # 3段の一致テスト
 just selfhost          # セルフホストのテスト（遅い。all で全ソース）
 ```
 

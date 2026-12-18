@@ -36,5 +36,17 @@ jobs:
       - name: Run selfhost tests
         run: just selfhost </dev/null
 
+      - name: Get nadesiko3go sources
+        run: git clone --depth 1 --branch "$(tr -d '[:space:]' < .gonako-version)" https://github.com/kujirahand/nadesiko3go.git .deps/nadesiko3go
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: .deps/nadesiko3go/go.mod
+          cache-dependency-path: .deps/nadesiko3go/go.sum
+
+      - name: Run 3-stage selfhost tests
+        run: NADESIKO3GO=.deps/nadesiko3go just selfhost-native </dev/null
+
       - name: Check test runner and CLI arguments
         run: sh tests/harness/regression.sh </dev/null

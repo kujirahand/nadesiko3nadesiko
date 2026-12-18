@@ -7,6 +7,14 @@ build:
     mkdir -p dist
     gonako build src/main.nako3 --out dist/nnako
 
+# Goに変換してビルドし dist/nnako-native を作る（go と ../nadesiko3go が必要）
+build-native:
+    sh scripts/build-native.sh
+
+# 1段・2段・3段の出力が一致することを確かめる
+selfhost-native: build-native
+    sh tests/selfhost/stage3.sh
+
 # 全層または指定層のテストを実行
 test *args:
     gonako --longtime-error tests/run.nako3 "$@"

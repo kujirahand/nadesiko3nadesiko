@@ -49,6 +49,8 @@ just ast FILE                  # ASTをJSONで表示
 just ir FILE                   # IRを表示
 just compat                    # 互換fixtureの通過率を計測
 just build                     # 単一の実行ファイル dist/nnako を作る
+just build-native              # Goに変換してビルド（go と ../nadesiko3go が必要）
+just selfhost-native           # 1段・2段・3段の一致を確認
 just selfhost                  # セルフホストのテストを実行（1段と2段の一致を確認）
 ```
 
@@ -91,7 +93,7 @@ nadesiko3nadesiko/
 4. **段階3: コンパイラ（AST → IR）**（実装済み） — スコープ解決、制御構文のジャンプ展開、スタックマシン向け IR
 5. **段階4: VM と組み込み命令**（実装済み） — 値スタック・呼び出しフレーム、gonako への組み込み命令委譲
 6. **段階5: 互換 fixture で測る**（実装済み。[通過状況](docs/compat-status.md)） — gonako の互換 fixture 同期、通過率の計測と改善、L5 機能の追加
-7. **段階6: セルフホスト**（一部達成。3段の出力一致は未達。[状況](docs/selfhost.md)） — 自己解析 → 2段実行 → 完全な自己実行と出力一致の検証
+7. **段階6: セルフホスト**（実装済み。[状況と制限](docs/selfhost.md)） — 自己解析 → 2段実行 → 完全な自己実行と出力一致の検証
 8. **段階7（任意）: 交換形式と応用** — AST JSON 仕様の固定、IR 直列化、教材向けデバッグ表示
 
 詳細は [docs/plan.md](docs/plan.md) を参照してください。
