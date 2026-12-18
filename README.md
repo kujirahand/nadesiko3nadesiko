@@ -48,6 +48,7 @@ just tokens FILE               # トークン列をJSONで表示
 just ast FILE                  # ASTをJSONで表示
 just ir FILE                   # IRを表示
 just compat                    # 互換fixtureの通過率を計測
+just build                     # 単一の実行ファイル dist/nnako を作る
 just selfhost                  # セルフホストのテストを実行（1段と2段の一致を確認）
 ```
 

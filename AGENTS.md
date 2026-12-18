@@ -49,6 +49,7 @@ docs/      設計ドキュメント
 ```bash
 just test              # 全層のテスト
 just test lexer        # 層を絞る
+just build             # 単一の実行ファイル dist/nnako を作る
 just run examples/hello.nako3
 just tokens FILE       # トークン列を表示
 just lexer-diff FILE   # 本家TS版とトークン列を比較
