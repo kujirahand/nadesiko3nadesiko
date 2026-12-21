@@ -122,8 +122,10 @@
 　　　"funcPointers": 情報["funcPointers"], "kind": "user", "line": 定義["line"]}
 　ここまで
 　もし(新名前 != "")ならば
+　　# 新記法は引数に助詞を宣言しないので、呼び出し側の助詞を宣言順（位置）で
+　　# 対応付ける印 "positional" を付ける（パーサーの yCallFunc が参照する）
 　　S["funcs"][新名前] = {"args": 情報["args"], "varnames": 情報["varnames"],
-　　　"funcPointers": 情報["funcPointers"], "kind": "user", "line": 定義["line"]}
+　　　"funcPointers": 情報["funcPointers"], "kind": "user", "line": 定義["line"], "positional": 1}
 　ここまで
 ここまで
 
