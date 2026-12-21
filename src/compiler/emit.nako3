@@ -74,7 +74,7 @@
 　　"consts": [], "constMap": {},
 　　"globals": [], "globalMap": {}, "topGlobals": {}, "globalConsts": {}, "topConstDefs": {},
 　　"builtins": [], "builtinMap": {}, "builtinSet": 組込助詞表作成(),
-　　"userFuncs": {}, "funcs": [], "frames": [], "cur": 0,
+　　"userFuncs": {}, "structs": {}, "funcs": [], "frames": [], "cur": 0,
 　　"binops": 二項演算表作成(), "unops": 単項演算表作成(),
 　　"specials": 特殊変数表作成(), "sysConsts": システム定数表作成()}
 　関数枠追加(C, "main", [], -1)

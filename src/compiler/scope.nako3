@@ -140,6 +140,10 @@
 　もし(種類 == "func_obj")ならば
 　　戻る
 　ここまで
+　もし(種類 == "def_struct")ならば
+　　# 構造体のゼロ値生成（stmt.nako3）がフィールド一覧を引けるよう登録する
+　　C["structs"][N["name"]] = N["fields"]
+　ここまで
 　もし((種類 == "let") または (種類 == "let_array"))ならば
 　　大域事前登録(C, N["name"])
 　違えばもし(種類 == "def_local_var")ならば
