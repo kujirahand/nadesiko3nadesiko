@@ -41,7 +41,7 @@
     {
       "name": "型検査・明示キャストの型付け",
       "manual": true,
-      "code": "!「src/parser/parser.nako3」を取り込む\n!「src/typecheck/typecheck.nako3」を取り込む\nソース=「F値とはI64=32」&改行&「G値とはU8=U8(F値 & 0xFF)」&改行&「結果=U8(32)」\nA=型検査(構文解析(ソース, \"test.nako3\"), \"test.nako3\")\nA[\"blocks\"][4][\"checkedType\"][\"kind\"]を表示",
+      "code": "!「src/parser/parser.nako3」を取り込む\n!「src/typecheck/typecheck.nako3」を取り込む\nソース=「F値とはI64=32」&改行&「G値とはU8=U8(F値と0xFFのAND)」&改行&「結果=U8(32)」\nA=型検査(構文解析(ソース, \"test.nako3\"), \"test.nako3\")\nA[\"blocks\"][4][\"checkedType\"][\"kind\"]を表示",
       "out": "U8\n"
     },
     {
@@ -224,10 +224,10 @@
       "out": "-3\n"
     },
     {
-      "name": "キャスト・仕様書3.5の例（U8(F値 & 0xFF)）",
+      "name": "キャスト・仕様書3.5の例（U8(F値と0xFFのAND)）",
       "manual": true,
-      "code": "F値とはI64=32\nG値とはU8=U8(F値 & 0xFF)\nG値を表示",
-      "out": "255\n"
+      "code": "F値とはI64=32\nG値とはU8=U8(F値と0xFFのAND)\nG値を表示",
+      "out": "32\n"
     },
     {
       "name": "キャスト・I64からF64への変換",
