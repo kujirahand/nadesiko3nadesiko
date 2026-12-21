@@ -1202,6 +1202,128 @@
           }
         ]
       }
+    },
+    {
+      "name": "フィールドアクセス・$記法の読み取り",
+      "code": "X=T$種類",
+      "ast": {
+        "type": "block",
+        "josi": "",
+        "line": 1,
+        "blocks": [
+          {
+            "type": "let",
+            "josi": "",
+            "line": 1,
+            "name": "X",
+            "blocks": [
+              {
+                "type": "ref_array",
+                "josi": "",
+                "line": 1,
+                "name": {
+                  "type": "word",
+                  "josi": "",
+                  "line": 1,
+                  "value": "T"
+                },
+                "index": [
+                  {
+                    "type": "string",
+                    "josi": "",
+                    "line": 1,
+                    "value": "種類"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "フィールドアクセス・$記法の読み取り（助詞つき）",
+      "code": "T$種類を表示",
+      "ast": {
+        "type": "block",
+        "josi": "",
+        "line": 1,
+        "blocks": [
+          {
+            "type": "func",
+            "josi": "",
+            "line": 1,
+            "name": "表示",
+            "blocks": [
+              {
+                "type": "ref_array",
+                "josi": "を",
+                "line": 1,
+                "name": {
+                  "type": "word",
+                  "josi": "",
+                  "line": 1,
+                  "value": "T"
+                },
+                "index": [
+                  {
+                    "type": "string",
+                    "josi": "",
+                    "line": 1,
+                    "value": "種類"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "フィールドアクセス・$記法の代入先",
+      "code": "T$種類=「文字列」",
+      "ast": {
+        "type": "block",
+        "josi": "",
+        "line": 1,
+        "blocks": [
+          {
+            "type": "let_array",
+            "josi": "",
+            "line": 1,
+            "name": "T",
+            "blocks": [
+              {
+                "type": "string",
+                "josi": "",
+                "line": 1,
+                "value": "文字列"
+              },
+              {
+                "type": "string",
+                "josi": "",
+                "line": 1,
+                "value": "種類"
+              }
+            ]
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 1
+          }
+        ]
+      }
     }
   ],
   "description": "なでしこ静の型注釈（段階1: 読んでASTに載せるだけ。型検査はしない）。ASTの期待値は静の新仕様なので手で書き、実装の出力と照合して確認した",
