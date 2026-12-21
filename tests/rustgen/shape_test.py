@@ -66,6 +66,13 @@ def main():
           "単語.clone() ==" not in code and "単語.clone() !=" not in code,
           "比較での 単語 の clone が残っています")
 
+    # サンプル07: 右側に代入先自身を含む連結は push_str 化しない（借用が競合するため）
+    code = generate(os.path.join(HERE, "samples", "07_selfref_concat.nako3"))
+    check("sample07: push_str を含まない", "push_str" not in code,
+          "自己参照を含む連結が push_str 化されています")
+    check("sample07: format! を含む", "format!" in code,
+          "自己参照を含む連結が format! になっていません")
+
     if failures:
         print(f"NG {len(failures)} 件")
         sys.exit(1)
