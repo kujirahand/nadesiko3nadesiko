@@ -25,6 +25,42 @@
       "manual": true,
       "code": "二倍とは関数(A:I32):I32\n　A*2で戻る\nここまで\n7を二倍して二倍\nそれを表示",
       "out": "28\n"
+    },
+    {
+      "name": "型検査・文脈に合わせるリテラル（I64へ整数リテラル）",
+      "manual": true,
+      "code": "年齢とはI64=30\n年齢を表示",
+      "out": "30\n"
+    },
+    {
+      "name": "型検査・型付き関数のC言語風呼び出し",
+      "manual": true,
+      "code": "足算とは関数(A:I64, B:I64):I64\n　A+Bで戻る\nここまで\nX=足算(3, 5)\nXを表示",
+      "out": "8\n"
+    },
+    {
+      "name": "型検査・明示キャストの型付け",
+      "manual": true,
+      "code": "!「src/parser/parser.nako3」を取り込む\n!「src/typecheck/typecheck.nako3」を取り込む\nソース=「F値とはI64=32」&改行&「G値とはU8=U8(F値 & 0xFF)」&改行&「結果=U8(32)」\nA=型検査(構文解析(ソース, \"test.nako3\"), \"test.nako3\")\nA[\"blocks\"][4][\"checkedType\"][\"kind\"]を表示",
+      "out": "U8\n"
+    },
+    {
+      "name": "型検査・比較結果の真偽で分岐",
+      "manual": true,
+      "code": "年齢とはI32=30\nもし年齢==30ならば\n　「成人」を表示\nここまで",
+      "out": "成人\n"
+    },
+    {
+      "name": "型検査・推論した変数の演算",
+      "manual": true,
+      "code": "年齢=30\n結果=年齢+5\n結果を表示",
+      "out": "35\n"
+    },
+    {
+      "name": "型検査・決まった型のASTへの書き戻し",
+      "manual": true,
+      "code": "!「src/parser/parser.nako3」を取り込む\n!「src/typecheck/typecheck.nako3」を取り込む\nソース=「年齢とはI64=30」&改行&「結果=年齢+5」\nA=型検査(構文解析(ソース, \"test.nako3\"), \"test.nako3\")\nA[\"blocks\"][0][\"checkedType\"][\"kind\"]を表示\nA[\"blocks\"][2][\"checkedType\"][\"kind\"]を表示",
+      "out": "I64\nI64\n"
     }
   ]
 }
