@@ -13,6 +13,9 @@
   │ parser（構文解析）
   ▼
 AST（辞書の木。JSONに直列化できる）
+  │ typecheck（型検査。なでしこ静・段階2。型を照合し checkedType を書き戻す）
+  ▼
+AST（型つき）
   │ compiler（スコープ解決・制御構文の展開）
   ▼
 IR（命令配列 + 定数表 + 関数表）
@@ -65,6 +68,8 @@ nadesiko3nadesiko/
 │   │   ├── let.nako3        代入・宣言・増減
 │   │   ├── import.nako3     取り込み文の展開（取り込み先を先に並べる）
 │   │   └── parser.nako3     入口。ソース → AST
+│   ├── typecheck/
+│   │   └── typecheck.nako3  型検査（なでしこ静・段階2）。入口。AST → 型つきAST
 │   ├── compiler/
 │   │   ├── scope.nako3      変数のスコープ解決（大域・ローカル・捕獲）
 │   │   ├── emit.nako3       命令の書き出し・ジャンプ先の後埋め・IR整形
