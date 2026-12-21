@@ -73,6 +73,22 @@ def main():
     check("sample07: format! を含む", "format!" in code,
           "自己参照を含む連結が format! になっていません")
 
+    # サンプル13: 辞書キー存在が型付き辞書では contains_key、Value では vhas になる
+    code = generate(os.path.join(HERE, "samples", "13_builtins_dict_str.nako3"))
+    check("sample13: contains_key を含む", ".contains_key(&(" in code,
+          "型付き辞書のキー存在が contains_key になっていません")
+    check("sample13: vhas を含む", ".vhas(&(" in code,
+          "Value のキー存在が vhas になっていません")
+
+    # サンプル14: 配列ポップが型付き配列では pop、辞書の値では get_mut 経由になる
+    code = generate(os.path.join(HERE, "samples", "14_builtins_array.nako3"))
+    check("sample14: pop を含む", ").pop().unwrap_or(" in code,
+          "型付き配列のポップが pop になっていません")
+    check("sample14: get_mut を含む", ".get_mut(&(" in code,
+          "辞書の値への変更場所が get_mut になっていません")
+    check("sample14: vpop を含む", ".vpop()" in code,
+          "Value のポップが vpop になっていません")
+
     if failures:
         print(f"NG {len(failures)} 件")
         sys.exit(1)
