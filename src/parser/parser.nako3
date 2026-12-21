@@ -18,7 +18,12 @@
 　名前一覧 = 利用者表の辞書キー列挙
 　名前一覧を反復
 　　情報 = 利用者表[対象]
-　　表[対象] = {"josi": 情報["args"], "var": 0, "funcPointers": 情報["funcPointers"]}
+　　登録 = {"josi": 情報["args"], "var": 0, "funcPointers": 情報["funcPointers"]}
+　　# なでしこ静の新記法の関数は、助詞ではなく宣言順（位置）で引数を対応付ける
+　　もし((情報に「positional」が辞書キー存在) かつ (情報["positional"] == 1))ならば
+　　　登録["positional"] = 1
+　　ここまで
+　　表[対象] = 登録
 　ここまで
 　表で戻る
 ここまで
