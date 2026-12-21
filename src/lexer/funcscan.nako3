@@ -84,6 +84,13 @@
 　T = S["tokens"]
 　I = S["i"]
 　定義 = T[I]
+　# なでしこ静の新記法「名前とは関数(...)」では、直前の単語（助詞「とは」付き）が関数名になる
+　新名前 = ""
+　もし(I > 0)ならば
+　　もし((定義["value"] == "関数") かつ ((T[I - 1]["type"] == "word") または (T[I - 1]["type"] == "func")) かつ (T[I - 1]["josi"] == "とは"))ならば
+　　　新名前 = T[I - 1]["value"]
+　　ここまで
+　ここまで
 　無名 = 1
 　もし((I == 0) または (種類取得(S, I - 1) == "eol"))ならば
 　　無名 = 0
@@ -112,6 +119,10 @@
 　定義["meta"] = 情報
 　もし(名前 != "")ならば
 　　S["funcs"][名前] = {"args": 情報["args"], "varnames": 情報["varnames"],
+　　　"funcPointers": 情報["funcPointers"], "kind": "user", "line": 定義["line"]}
+　ここまで
+　もし(新名前 != "")ならば
+　　S["funcs"][新名前] = {"args": 情報["args"], "varnames": 情報["varnames"],
 　　　"funcPointers": 情報["funcPointers"], "kind": "user", "line": 定義["line"]}
 　ここまで
 ここまで

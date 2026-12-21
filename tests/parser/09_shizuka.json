@@ -313,7 +313,7 @@
             ],
             "josi": "",
             "line": 1,
-            "name": "表示",
+            "name": "挨拶",
             "returnType": {
               "kind": "戻り値無し"
             },
@@ -332,7 +332,7 @@
         "line": 1,
         "type": "block"
       },
-      "code": "表示とは関数(内容:文字列):戻り値無し\n　内容を表示\nここまで",
+      "code": "挨拶とは関数(内容:文字列):戻り値無し\n　内容を表示\nここまで",
       "name": "関数定義・新記法・戻り値無し"
     },
     {
@@ -387,7 +387,7 @@
             ],
             "josi": "",
             "line": 1,
-            "name": "表示",
+            "name": "挨拶",
             "type": "def_func",
             "varnames": [
               "内容"
@@ -403,7 +403,7 @@
         "line": 1,
         "type": "block"
       },
-      "code": "表示とは関数(内容:文字列)\n　内容を表示\nここまで",
+      "code": "挨拶とは関数(内容:文字列)\n　内容を表示\nここまで",
       "name": "関数定義・新記法・戻り値型なし"
     },
     {
@@ -658,6 +658,161 @@
       },
       "code": "●(A:I32を)二倍とは\n　A*2で戻る\nここまで",
       "name": "関数定義・従来記法・戻り値型なし"
+    },
+    {
+      "ast": {
+        "blocks": [
+          {
+            "argJosi": [
+              [
+                ""
+              ],
+              [
+                ""
+              ]
+            ],
+            "argTypes": [
+              {
+                "kind": "I32"
+              },
+              {
+                "kind": "I32"
+              }
+            ],
+            "blocks": [
+              {
+                "blocks": [
+                  {
+                    "josi": "",
+                    "line": 1,
+                    "type": "eol"
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "blocks": [
+                          {
+                            "josi": "",
+                            "line": 2,
+                            "type": "word",
+                            "value": "A"
+                          },
+                          {
+                            "josi": "で",
+                            "line": 2,
+                            "type": "word",
+                            "value": "B"
+                          }
+                        ],
+                        "josi": "で",
+                        "line": 2,
+                        "operator": "+",
+                        "type": "op"
+                      }
+                    ],
+                    "josi": "",
+                    "line": 2,
+                    "type": "return"
+                  },
+                  {
+                    "josi": "",
+                    "line": 2,
+                    "type": "eol"
+                  }
+                ],
+                "josi": "",
+                "line": 1,
+                "type": "block"
+              }
+            ],
+            "funcPointers": [
+              0,
+              0
+            ],
+            "josi": "",
+            "line": 1,
+            "name": "足算",
+            "returnType": {
+              "kind": "I32"
+            },
+            "type": "def_func",
+            "varnames": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "josi": "",
+            "line": 3,
+            "type": "eol"
+          },
+          {
+            "blocks": [
+              {
+                "blocks": [
+                  {
+                    "josi": "",
+                    "line": 4,
+                    "type": "number",
+                    "value": 3
+                  },
+                  {
+                    "josi": "",
+                    "line": 4,
+                    "type": "number",
+                    "value": 5
+                  }
+                ],
+                "josi": "",
+                "line": 4,
+                "name": "足算",
+                "type": "func"
+              }
+            ],
+            "josi": "",
+            "line": 4,
+            "name": "X",
+            "type": "let"
+          },
+          {
+            "josi": "",
+            "line": 4,
+            "type": "eol"
+          },
+          {
+            "blocks": [
+              {
+                "josi": "を",
+                "line": 5,
+                "type": "word",
+                "value": "X"
+              }
+            ],
+            "josi": "",
+            "line": 5,
+            "name": "表示",
+            "type": "func"
+          },
+          {
+            "josi": "",
+            "line": 5,
+            "type": "eol"
+          }
+        ],
+        "josi": "",
+        "line": 1,
+        "type": "block"
+      },
+      "code": "足算とは関数(A:I32, B:I32):I32\n　A+Bで戻る\nここまで\nX=足算(3, 5)\nXを表示",
+      "name": "関数定義・新記法・同ファイル内の呼び出し"
+    },
+    {
+      "code": "足算とは関数(A:I32, B:I32):I32\n　A+Bで戻る\nここまで\nX=足算(3)",
+      "error": {
+        "kind": "文法エラー",
+        "line": 4
+      },
+      "name": "関数定義・新記法・引数の数が違う呼び出し"
     }
   ],
   "description": "なでしこ静の型注釈（段階1: 読んでASTに載せるだけ。型検査はしない）。ASTの期待値は静の新仕様なので手で書き、実装の出力と照合して確認した",
