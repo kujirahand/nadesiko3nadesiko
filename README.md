@@ -111,6 +111,7 @@ nadesiko3nadesiko/
 | [docs/testing.md](docs/testing.md) | テストの方針・テストランナー・互換 fixture の使い方 |
 | [docs/gonako-notes.md](docs/gonako-notes.md) | 親言語 gonako で書くときの注意点（速度・文法の落とし穴） |
 | [docs/shizuka.md](docs/shizuka.md) | なでしこ静（型ヒント付きなでしこ）の仕様 |
+| [docs/rustgen.md](docs/rustgen.md) | なでしこ静の Rust生成（試作）の使い方とベンチマーク |
 
 ## ライセンス
 

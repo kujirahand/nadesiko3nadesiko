@@ -70,6 +70,11 @@ nadesiko3nadesiko/
 │   │   └── parser.nako3     入口。ソース → AST
 │   ├── typecheck/
 │   │   └── typecheck.nako3  型検査（なでしこ静・段階2）。入口。AST → 型つきAST
+│   ├── rustgen/
+│   │   ├── types.nako3      Rust生成（試作）の型変換まわり
+│   │   ├── expr.nako3       Rust生成（試作）の式の生成
+│   │   ├── rustgen.nako3    Rust生成（試作）。入口。型つきAST → Rustソース（→ docs/rustgen.md）
+│   │   └── rustgen-main.nako3  Rust生成のCLIドライバ
 │   ├── compiler/
 │   │   ├── scope.nako3      変数のスコープ解決（大域・ローカル・捕獲）
 │   │   ├── emit.nako3       命令の書き出し・ジャンプ先の後埋め・IR整形
