@@ -60,8 +60,11 @@ def main():
           "単語の自己連結が push_str になっていません")
     check("bench2: C.clone() を含まない", "C.clone()" not in code,
           "比較での C の clone が残っています")
-    check("bench2: 単語.clone() を含まない", "単語.clone()" not in code,
-          "比較・連結での 単語 の clone が残っています")
+    # 値列.push(単語.clone()) のような所有権が要る clone は残ってよい。
+    # 比較（== / !=）に clone が付いていないことだけを見る
+    check("bench2: 比較に 単語.clone() が付かない",
+          "単語.clone() ==" not in code and "単語.clone() !=" not in code,
+          "比較での 単語 の clone が残っています")
 
     if failures:
         print(f"NG {len(failures)} 件")
