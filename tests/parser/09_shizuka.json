@@ -1324,6 +1324,477 @@
           }
         ]
       }
+    },
+    {
+      "name": "構造体定義・関数型フィールド",
+      "code": "出力先とは構造体\n　書込:関数(内容:文字列):戻り値無し\nここまで",
+      "ast": {
+        "type": "block",
+        "josi": "",
+        "line": 1,
+        "blocks": [
+          {
+            "type": "def_struct",
+            "josi": "",
+            "line": 1,
+            "blocks": [],
+            "name": "出力先",
+            "fields": [
+              {
+                "name": "書込",
+                "type": {
+                  "kind": "関数",
+                  "argTypes": [
+                    {
+                      "kind": "文字列"
+                    }
+                  ],
+                  "returnType": {
+                    "kind": "戻り値無し"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "関数型の変数注釈",
+      "code": "二倍とは関数(A:I32):I32\n　A*2で戻る\nここまで\nFとは関数(I32):I32={関数}二倍",
+      "ast": {
+        "type": "block",
+        "josi": "",
+        "line": 1,
+        "blocks": [
+          {
+            "type": "def_func",
+            "josi": "",
+            "line": 1,
+            "blocks": [
+              {
+                "type": "block",
+                "josi": "",
+                "line": 1,
+                "blocks": [
+                  {
+                    "type": "eol",
+                    "josi": "",
+                    "line": 1
+                  },
+                  {
+                    "type": "return",
+                    "josi": "",
+                    "line": 2,
+                    "blocks": [
+                      {
+                        "type": "op",
+                        "josi": "で",
+                        "line": 2,
+                        "operator": "*",
+                        "blocks": [
+                          {
+                            "type": "word",
+                            "josi": "",
+                            "line": 2,
+                            "value": "A"
+                          },
+                          {
+                            "type": "number",
+                            "josi": "で",
+                            "line": 2,
+                            "value": 2
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "eol",
+                    "josi": "",
+                    "line": 2
+                  }
+                ]
+              }
+            ],
+            "name": "二倍",
+            "varnames": [
+              "A"
+            ],
+            "argJosi": [
+              [
+                ""
+              ]
+            ],
+            "funcPointers": [
+              0
+            ],
+            "argTypes": [
+              {
+                "kind": "I32"
+              }
+            ],
+            "returnType": {
+              "kind": "I32"
+            }
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 3
+          },
+          {
+            "type": "def_local_var",
+            "josi": "",
+            "line": 4,
+            "blocks": [
+              {
+                "type": "func_pointer",
+                "josi": "",
+                "line": 4,
+                "blocks": [],
+                "name": "二倍"
+              }
+            ],
+            "name": "F",
+            "vartype": "変数",
+            "typeAnnotation": {
+              "kind": "関数",
+              "argTypes": [
+                {
+                  "kind": "I32"
+                }
+              ],
+              "returnType": {
+                "kind": "I32"
+              }
+            }
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "関数型の引数",
+      "code": "適用とは関数(F:関数(I32):I32, X:I32):I32\n　F(X)で戻る\nここまで",
+      "ast": {
+        "type": "block",
+        "josi": "",
+        "line": 1,
+        "blocks": [
+          {
+            "type": "def_func",
+            "josi": "",
+            "line": 1,
+            "blocks": [
+              {
+                "type": "block",
+                "josi": "",
+                "line": 1,
+                "blocks": [
+                  {
+                    "type": "eol",
+                    "josi": "",
+                    "line": 1
+                  },
+                  {
+                    "type": "return",
+                    "josi": "",
+                    "line": 2,
+                    "blocks": [
+                      {
+                        "type": "func",
+                        "josi": "で",
+                        "line": 2,
+                        "blocks": [
+                          {
+                            "type": "word",
+                            "josi": "",
+                            "line": 2,
+                            "value": "X"
+                          }
+                        ],
+                        "name": "F"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "eol",
+                    "josi": "",
+                    "line": 2
+                  }
+                ]
+              }
+            ],
+            "name": "適用",
+            "varnames": [
+              "F",
+              "X"
+            ],
+            "argJosi": [
+              [
+                ""
+              ],
+              [
+                ""
+              ]
+            ],
+            "funcPointers": [
+              0,
+              0
+            ],
+            "argTypes": [
+              {
+                "kind": "関数",
+                "argTypes": [
+                  {
+                    "kind": "I32"
+                  }
+                ],
+                "returnType": {
+                  "kind": "I32"
+                }
+              },
+              {
+                "kind": "I32"
+              }
+            ],
+            "returnType": {
+              "kind": "I32"
+            }
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "辞書値の関数参照",
+      "code": "●(Aの)二乗\n　(A*A)で戻る\nここまで\nT={\"fn\":二乗}",
+      "ast": {
+        "type": "block",
+        "josi": "",
+        "line": 1,
+        "blocks": [
+          {
+            "type": "def_func",
+            "josi": "",
+            "line": 1,
+            "blocks": [
+              {
+                "type": "block",
+                "josi": "",
+                "line": 1,
+                "blocks": [
+                  {
+                    "type": "eol",
+                    "josi": "",
+                    "line": 1
+                  },
+                  {
+                    "type": "return",
+                    "josi": "",
+                    "line": 2,
+                    "blocks": [
+                      {
+                        "type": "op",
+                        "josi": "で",
+                        "line": 2,
+                        "operator": "*",
+                        "blocks": [
+                          {
+                            "type": "word",
+                            "josi": "",
+                            "line": 2,
+                            "value": "A"
+                          },
+                          {
+                            "type": "word",
+                            "josi": "",
+                            "line": 2,
+                            "value": "A"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "eol",
+                    "josi": "",
+                    "line": 2
+                  }
+                ]
+              }
+            ],
+            "name": "二乗",
+            "varnames": [
+              "A"
+            ],
+            "argJosi": [
+              [
+                "の"
+              ]
+            ],
+            "funcPointers": [
+              0
+            ]
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 3
+          },
+          {
+            "type": "let",
+            "josi": "",
+            "line": 4,
+            "blocks": [
+              {
+                "type": "json_obj",
+                "josi": "",
+                "line": 4,
+                "blocks": [
+                  {
+                    "type": "string",
+                    "josi": "",
+                    "line": 4,
+                    "value": "fn"
+                  },
+                  {
+                    "type": "func_pointer",
+                    "josi": "",
+                    "line": 4,
+                    "blocks": [],
+                    "name": "二乗"
+                  }
+                ]
+              }
+            ],
+            "name": "T"
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "フィールド経由の呼び出し・括弧形",
+      "code": "X=出力$書込(「あ」)",
+      "ast": {
+        "type": "block",
+        "josi": "",
+        "line": 1,
+        "blocks": [
+          {
+            "type": "let",
+            "josi": "",
+            "line": 1,
+            "blocks": [
+              {
+                "type": "call_value",
+                "josi": "",
+                "line": 1,
+                "blocks": [
+                  {
+                    "type": "ref_array",
+                    "josi": "",
+                    "line": 1,
+                    "name": {
+                      "type": "word",
+                      "josi": "",
+                      "line": 1,
+                      "value": "出力"
+                    },
+                    "index": [
+                      {
+                        "type": "string",
+                        "josi": "",
+                        "line": 1,
+                        "value": "書込"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "josi": "",
+                    "line": 1,
+                    "value": "あ"
+                  }
+                ]
+              }
+            ],
+            "name": "X"
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "フィールド経由の呼び出し・助詞形",
+      "code": "「あ」を出力$書込",
+      "ast": {
+        "type": "block",
+        "josi": "",
+        "line": 1,
+        "blocks": [
+          {
+            "type": "call_value",
+            "josi": "",
+            "line": 1,
+            "blocks": [
+              {
+                "type": "ref_array",
+                "josi": "",
+                "line": 1,
+                "name": {
+                  "type": "word",
+                  "josi": "",
+                  "line": 1,
+                  "value": "出力"
+                },
+                "index": [
+                  {
+                    "type": "string",
+                    "josi": "",
+                    "line": 1,
+                    "value": "書込"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "josi": "を",
+                "line": 1,
+                "value": "あ"
+              }
+            ]
+          },
+          {
+            "type": "eol",
+            "josi": "",
+            "line": 1
+          }
+        ]
+      }
     }
   ],
   "description": "なでしこ静の型注釈（段階1: 読んでASTに載せるだけ。型検査はしない）。ASTの期待値は静の新仕様なので手で書き、実装の出力と照合して確認した",
