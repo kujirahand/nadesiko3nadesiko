@@ -1,0 +1,22 @@
+# undefined の生成（Value::Null）
+U = undefined
+Uを表示
+(U == undefined)を表示
+(U == 「」)を表示
+(U == 0)を表示
+(U + 1)を表示
+D = {"a": 1}
+(D["b"] == undefined)を表示
+D["b"]を表示
+もし(U)ならば
+　「真」を表示
+違えば
+　「偽」を表示
+ここまで
+(U & 「!」)を表示
+(Uの要素数)を表示
+A = [1, "x"]
+(A[5] == undefined)を表示
+(UをJSONエンコード)を表示
+W = {"k": undefined}
+(WをJSONエンコード)を表示
