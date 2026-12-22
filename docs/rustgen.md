@@ -512,6 +512,35 @@ Rust 側はプロセス起動を含む1回あたりの時間で、1ms 程度が�
   出力は nnako と一致した。推論の I32 で固定すると溢れる計算が、Value の
   i64 で正しく持てることの確認にもなっている
 
+### 生成 nnako の実行速度（Issue #26 の後続計測、2026-12-22 計測）
+
+`tests/rustgen/bench-nnako/bench.py` で、生成した nnako バイナリ（インタプリタ）
+の実行速度を測った。題材は bench-compare の3本をそのまま使い、4者の出力が
+一致することを確認してから、プロセス起動を含む壁時計を各5回（手書き Rust は
+15回）測った中央値。環境はこの VM（共有 CPU）、gonako v3.8.13、rustc 1.99.1。
+生成 nnako は main c37bf0e の `src/main.nako3` をブートストラップ手順で生成し
+`rustc -O` でビルドしたもの（生成 129.6s＋ビルド 144.7s は実行時間に含めない）。
+
+注意: ここでの「生成 nnako」はインタプリタの実行速度であり、bench-compare の
+「なでしこ静」（題材そのものを Rust に生成する方式）の数字とは別物である。
+
+| ベンチ | gonako | 生成 nnako | nnako on gonako（参考） | 手書き Rust |
+| --- | ---: | ---: | ---: | ---: |
+| bench1_loop（数値ループ30万回） | 0.076s | 5.730s（gonako の約75倍の時間） | 7.772s | 0.002s |
+| bench2_lexer（字句解析の縮小版） | 0.099s | 1.284s（約13倍） | 3.208s | 0.003s |
+| bench3_fib（再帰 fib(25)） | 0.081s | 3.859s（約47倍） | 6.683s | 0.002s |
+
+- **生成 nnako は gonako より遅い**。起動自体は 0.005s と gonako（0.025s）より
+  速く、差は実行本体（VM の命令実行）にある。Value の動的な振り分けや
+  `Rc<RefCell>` の借用、辞書アクセスが gonako の Go 実装の VM より重いためと
+  見ている
+- 二重解釈（nnako on gonako）と比べると、生成 nnako は約1.4〜2.5倍速い。
+  「gonako が無くても動く」ことの実証が到達点であり、インタプリタの速度は
+  今後の課題として正直に記録する
+- 手書き Rust は gonako の約30〜40倍の速さだが、1回 0.002〜0.003s と測定の
+  下限に近く、題材の上限の目安として読むこと。詳細な記録（最小値・CPU・
+  起動差し引き）は `tests/rustgen/bench-nnako/README.md` にある
+
 ## 置き場所
 
 | ファイル | 役割 |
@@ -524,6 +553,7 @@ Rust 側はプロセス起動を含む1回あたりの時間で、1ms 程度が�
 | `tests/rustgen/samples/` | 一致確認用のサンプルプログラム（06・07 は最適化確認用、08〜14 は Value・組み込み命令用、15・16 は文生成の修正確認用、17 は JSON 用、18 は undefined 用、19・20 はエラー監視用、21 は変数型確認用、22 は複数ファイル用、23 は数値変換用、24 は参照先への変更操作用、25 はファイル入出力用） |
 | `tests/rustgen/bench/` | ベンチ用プログラム（bench1_loop / bench2_lexer） |
 | `tests/rustgen/bench-value/` | 型なし版のベンチ用プログラム（bench_value.py から使う） |
+| `tests/rustgen/bench-nnako/` | 生成 nnako の実行速度ベンチ（bench.py から使う。題材は bench-compare、手書き Rust のソースもここ） |
 
 ## 設計の要点
 
