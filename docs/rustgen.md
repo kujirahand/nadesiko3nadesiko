@@ -277,6 +277,44 @@ Result 型で伝播させる方式は採らなかった。なでしこの関数�
 | 関数値（段階5で追加） | `object` |
 | undefined | `undefined` |
 
+## ブートストラップ手順（gonako なしで回す、Issue #26 段階6）
+
+初代の生成にだけ gonako が要る。以後は生成したバイナリだけで回せる。
+以下は実際にそのとおり実行して検証した手順である。
+
+```bash
+# 1. 初代: gonako で rustgen 自身を生成してビルドする
+gonako --longtime-error src/rustgen/rustgen-main.nako3 src/rustgen/rustgen-main.nako3 > rustgen1.rs
+rustc -O -o rustgen1 rustgen1.rs
+
+# 2. 二代目: 生成した rustgen で rustgen 自身を生成し、初代と一致するか確かめる
+./rustgen1 src/rustgen/rustgen-main.nako3 > rustgen2.rs
+cmp rustgen1.rs rustgen2.rs   # 一致すれば固定点に到達（生成は決定的）
+
+# 3. 生成した rustgen で nnako を生成してビルドする
+./rustgen1 src/main.nako3 > nnako.rs
+rustc -O -o nnako-gen nnako.rs
+./nnako-gen version            # 「nnako 0.1.0-dev」と表示されれば起動できる
+
+# 4. 生成した nnako でテストスイートを回す（gonako 経由と同じ結果になる）
+./nnako-gen run tests/run.nako3 lexer tests/lexer/*.json
+./nnako-gen run tests/run.nako3 parser tests/parser/*.json
+./nnako-gen run tests/run.nako3 compiler tests/compiler/*.json
+./nnako-gen run tests/run.nako3 run tests/run/*.json
+```
+
+層名だけを渡す実行（`./nnako-gen run tests/run.nako3 run`）は、フォルダ走査の
+組み込み命令が生成側で未対応のため使えない。上のようにケースファイルを
+明示的に列挙すること。
+
+生成した nnako で rustgen を解釈実行して生成することもできる（バイナリで
+生成するより遅い。`src/main.nako3` の生成で実測約8分、出力はバイナリ生成と
+バイト単位で一致した）。
+
+```bash
+./nnako-gen run src/rustgen/rustgen-main.nako3 src/main.nako3 > nnako2.rs
+```
+
 ## 処理系ソースでの到達点（Issue #26 段階5）
 
 入口ファイルから取り込み全体を生成する形で、処理系の入口5本を測った。
@@ -316,11 +354,40 @@ gonako 上の nnako と一致することを確認した。
    直した（回帰サンプル32）。これは生成器ではなく型検査器自体のバグで、
    gonako 実行時にも漏れは起きていた
 
-なお、生成バイナリ版の nnako で rustgen を実行（解釈）すると、型検査の
-段階で「代入先の型が分かりません: 表」となって止まる。gonako 上の nnako
-でも同じ箇所で同じエラーになることを確認済みで、生成コードは nnako の
-挙動を忠実に再現している。nnako の VM と gonako で型検査の挙動が
-食い違う件そのものは、処理系側の課題として残る。
+段階5で残っていた「生成バイナリ版の nnako で rustgen を実行（解釈）すると
+型検査で止まる」件は、段階6で原因を特定して直した。型検査器ではなく
+コンパイラの同名関数の解決が食い違っていた（詳細は次の節）。
+
+## 段階6での到達点（Issue #26）
+
+**生成した nnako でテストスイートの全層を実行し、gonako 経由と完全一致した。**
+生成 nnako（上の手順3のもの）で `tests/run.nako3` を回した結果は、
+lexer 53/53、parser 66/66、compiler 67/67、run 128/128、合計314件すべて合格
+（gonako 経由の `just test` と同じ）。run 層の実行で見つかった生成側の
+意味論のずれ3件は、gonako の実測に合わせて直した（回帰サンプル33・34）。
+
+1. **厳密比較 `===`／`!==`**: 動的な値同士の比較が Rust の緩い等価に落ちて
+   いた。Value に `vstrict_eq` を足した。意味論は gonako 実測どおりで、
+   数値同士は整数／小数をまたいで値で比べ、文字列・真偽は型が一致するとき
+   のみ、配列・辞書は同一性（同じ実体かどうか）で比べる
+2. **`>>>`**: 動的経路が64ビットでシフトしていた。32ビット符号なしに直した
+   （`-16 >>> 28` は 15）
+3. **`配列追加`・`配列ポップ`**: 配列以外への適用を黙って配列化していた。
+   gonako と同じ文言のエラー（「『配列追加』で配列以外の処理。」）を出す
+   ようにした。エラー監視で捕捉できる
+
+**型検査の食い違い（段階5の残件）は、コンパイラの同名関数解決が原因だった。**
+字句解析の送り仮名省略で、生成器の関数 `R動的型か` が `R動的型` に化けて
+0引数の同名関数と衝突していた。字句解析・型検査は「後の定義が有効」で
+一貫していたが、コンパイラだけが、パス1で先に登録された関数枠へパス2が
+本体を追記していたため、最初の定義の本体が実行されていた。コンパイラを
+後勝ちに統一して直した（回帰テストは `tests/run/04_func.json` の同名関数
+2件）。修正後は、生成 nnako で rustgen を解釈実行しても `src/main.nako3`
+まで生成でき、生成バイナリの出力とバイト単位で一致する。
+
+単体生成の棚卸しは段階5から変化なし（対象38本中13本、参考枠10本中5本が
+生成・rustc を通過）。残りは単体では完結しない参照で止まるもので、
+入口ベースでは全て通る。
 
 ## 未対応の範囲
 
