@@ -89,6 +89,18 @@ def main():
     check("sample14: vpop を含む", ".vpop()" in code,
           "Value のポップが vpop になっていません")
 
+    # サンプル17: JSONエンコード／デコードが Value のメソッド呼び出しになる
+    code = generate(os.path.join(HERE, "samples", "17_json.nako3"))
+    check("sample17: vjson_encode を含む", ").vjson_encode()" in code,
+          "JSONエンコードが vjson_encode になっていません")
+    check("sample17: vjson_decode を含む", "Value::vjson_decode(&(" in code,
+          "JSONデコードが vjson_decode になっていません")
+
+    # サンプル18: undefined が Value::Null になる
+    code = generate(os.path.join(HERE, "samples", "18_undefined.nako3"))
+    check("sample18: Value::Null を含む", "Value::Null" in code,
+          "undefined が Value::Null になっていません")
+
     if failures:
         print(f"NG {len(failures)} 件")
         sys.exit(1)
