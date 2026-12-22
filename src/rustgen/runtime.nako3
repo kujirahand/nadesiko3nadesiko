@@ -257,6 +257,35 @@
 　"            _ => Value::Array(Vec::new()),",
 　"        »",
 　"    »",
+　"    fn vreal(&self) -> f64 «",
+　"        match self «",
+　"            Value::Str(s) => s.trim().parse::<f64>().unwrap_or(f64::NAN),",
+　"            _ => self.to_float(),",
+　"        »",
+　"    »",
+　"    fn vfloor(&self) -> Value «",
+　"        Value::Float(self.vreal().floor())",
+　"    »",
+　"    fn vceil(&self) -> Value «",
+　"        Value::Float(self.vreal().ceil())",
+　"    »",
+　"    fn vchar_index(&self, part: &Value) -> i64 «",
+　"        let s = self.to_text();",
+　"        let p = part.to_text();",
+　"        match s.find(&p) «",
+　"            Some(i) => s[..i].chars().count() as i64 + 1,",
+　"            None => 0,",
+　"        »",
+　"    »",
+　"    fn vtype_name(&self) -> String «",
+　"        match self «",
+　"            Value::Int(_) | Value::Float(_) => String::from(" & CHR(34) & "number" & CHR(34) & "),",
+　"            Value::Str(_) => String::from(" & CHR(34) & "string" & CHR(34) & "),",
+　"            Value::Bool(_) => String::from(" & CHR(34) & "boolean" & CHR(34) & "),",
+　"            Value::Array(_) | Value::Dict(_) => String::from(" & CHR(34) & "object" & CHR(34) & "),",
+　"            Value::Null => String::from(" & CHR(34) & "undefined" & CHR(34) & "),",
+　"        »",
+　"    »",
 　"    fn vjson_encode(&self) -> String «",
 　"        match self «",
 　"            Value::Null => String::from(" & CHR(34) & "null" & CHR(34) & "),",
@@ -583,4 +612,40 @@
 ## Value ランタイムの Rust ソース文字列を返す
 ●()RValueランタイム
 　(R括弧戻し((RValueランタイム行列を改行で配列結合))) & 改行で戻る
+ここまで
+
+
+## エラー処理ランタイムの Rust ソース（行の配列）を返す
+# なでしこのエラーは、専用のペイロード型 NakoError を panic_any で投げ、
+# エラー監視の側は catch_unwind で受ける。nako_error_message は NakoError と
+# 通常の panic（JSONデコード失敗など生成コード内部の panic）の両方から
+# メッセージ文字列を取り出す。
+●()Rエラーランタイム行列
+　[
+　"struct NakoError(String);",
+　"",
+　"fn nako_throw(msg: String) -> ! «",
+　"    std::panic::panic_any(NakoError(msg))",
+　"»",
+　"",
+　"fn nako_error_message(e: Box<dyn std::any::Any + Send>) -> String «",
+　"    if let Some(n) = e.downcast_ref::<NakoError>() «",
+　"        return n.0.clone();",
+　"    »",
+　"    if let Some(s) = e.downcast_ref::<&str>() «",
+　"        return s.to_string();",
+　"    »",
+　"    if let Some(s) = e.downcast_ref::<String>() «",
+　"        return s.clone();",
+　"    »",
+　"    String::from(" & CHR(34) & "不明なエラー" & CHR(34) & ")",
+　"»",
+　""
+　]で戻る
+ここまで
+
+
+## エラー処理ランタイムの Rust ソース文字列を返す
+●()Rエラーランタイム
+　(R括弧戻し((Rエラーランタイム行列を改行で配列結合))) & 改行で戻る
 ここまで
