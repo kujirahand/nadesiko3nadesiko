@@ -148,6 +148,16 @@ def main():
           "std::path::Path::new" in code and "std::fs::read_to_string" in code and "print!" in code,
           "ファイル入出力の生成が想定と違います")
 
+    # サンプル26: 違えばもしが else if の連鎖になる（条件が判定に使われる）
+    code = generate(os.path.join(HERE, "samples", "26_elseif.nako3"))
+    check("sample26: else if を含む", "} else if (" in code,
+          "違えばもしが else if になっていません")
+
+    # サンプル27: 違えばもしの長い連鎖でも else if が繰り返し現れる
+    code = generate(os.path.join(HERE, "samples", "27_elseif_chain.nako3"))
+    check("sample27: else if が3回以上現れる", code.count("} else if (") >= 3,
+          "違えばもしの連鎖が else if の連鎖になっていません")
+
     if failures:
         print(f"NG {len(failures)} 件")
         sys.exit(1)
