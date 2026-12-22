@@ -101,6 +101,63 @@ def main():
     check("sample18: Value::Null を含む", "Value::Null" in code,
           "undefined が Value::Null になっていません")
 
+    # サンプル19: エラー発生が nako_throw、エラー監視が catch_unwind になる
+    code = generate(os.path.join(HERE, "samples", "19_try_except.nako3"))
+    check("sample19: nako_throw を含む", "nako_throw(" in code,
+          "エラー発生が nako_throw になっていません")
+    check("sample19: catch_unwind を含む", "std::panic::catch_unwind" in code,
+          "エラー監視が catch_unwind になっていません")
+    check("sample19: エラーメッセージへの代入を含む",
+          "エラーメッセージ = nako_error_message(" in code,
+          "捕捉側でエラーメッセージへ代入されていません")
+
+    # サンプル20: 監視外エラー用に main が catch_unwind で包まれ、終了コード1になる
+    code = generate(os.path.join(HERE, "samples", "20_try_uncaught.nako3"))
+    check("sample20: main の受け口を含む",
+          "__nako_main_result" in code and "std::process::exit(1)" in code,
+          "監視外エラーの受け口が main に生成されていません")
+
+    # サンプル21: 変数型確認が Value では vtype_name、型付きでは型名リテラルになる
+    code = generate(os.path.join(HERE, "samples", "21_typeof.nako3"))
+    check("sample21: vtype_name を含む", ").vtype_name()" in code,
+          "Value の変数型確認が vtype_name になっていません")
+    check("sample21: 型名リテラルを含む", '"number".to_string()' in code,
+          "型付きの変数型確認が型名リテラルになっていません")
+
+    # サンプル22: ダイヤモンド取り込みでも共通関数は1回だけ生成される
+    code = generate(os.path.join(HERE, "samples", "22_multifile.nako3"))
+    check("sample22: 共通関数が1回だけ生成される",
+          code.count("fn 合計(") == 1,
+          "取り込み先の関数が重複して生成されています")
+
+    # サンプル23: 数値変換系が Value メソッドで生成される
+    code = generate(os.path.join(HERE, "samples", "23_numeric.nako3"))
+    check("sample23: vreal/vfloor/vceil/vchar_index を含む",
+          ".vreal()" in code and ".vfloor()" in code and ".vceil()" in code and ".vchar_index(" in code,
+          "数値変換系の生成が Value メソッドになっていません")
+
+    # サンプル24: 参照先への変更操作が取り出し・書き戻しで生成される
+    code = generate(os.path.join(HERE, "samples", "24_value_ref_ops.nako3"))
+    check("sample24: __chg 一時変数と vpop/vset を含む",
+          "__chg" in code and ".vpop()" in code and ".vset(" in code,
+          "参照先への変更操作が取り出し・書き戻しになっていません")
+
+    # サンプル25: ファイル入出力の基本が生成される
+    code = generate(os.path.join(HERE, "samples", "25_io.nako3"))
+    check("sample25: Path::exists/read_to_string/print! を含む",
+          "std::path::Path::new" in code and "std::fs::read_to_string" in code and "print!" in code,
+          "ファイル入出力の生成が想定と違います")
+
+    # サンプル26: 違えばもしが else if の連鎖になる（条件が判定に使われる）
+    code = generate(os.path.join(HERE, "samples", "26_elseif.nako3"))
+    check("sample26: else if を含む", "} else if (" in code,
+          "違えばもしが else if になっていません")
+
+    # サンプル27: 違えばもしの長い連鎖でも else if が繰り返し現れる
+    code = generate(os.path.join(HERE, "samples", "27_elseif_chain.nako3"))
+    check("sample27: else if が3回以上現れる", code.count("} else if (") >= 3,
+          "違えばもしの連鎖が else if の連鎖になっていません")
+
     if failures:
         print(f"NG {len(failures)} 件")
         sys.exit(1)

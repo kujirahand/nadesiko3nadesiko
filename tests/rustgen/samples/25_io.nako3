@@ -1,0 +1,13 @@
+# 存在・開く（ファイル入出力の基本。開く対象はこのサンプル自身）
+(「tests/rustgen/samples/25_io.nako3」が存在)を表示
+(「tests/rustgen/samples/存在しない.nako3」が存在)を表示
+S = 「tests/rustgen/samples/25_io.nako3」を開く
+(Sの「存在・開く」が何文字目)を表示
+エラー監視
+　T = 「tests/rustgen/samples/存在しない.nako3」を開く
+　「ここは出ない」を表示
+エラーならば
+　「開く失敗を捕捉」を表示
+ここまで
+「改行なし」を継続表示
+「続き」を表示
